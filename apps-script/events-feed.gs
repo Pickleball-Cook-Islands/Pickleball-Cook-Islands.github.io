@@ -103,7 +103,8 @@ function toItem(ev) {
   const kind = Object.keys(tags).map(t => KINDS[t]).filter(Boolean)[0];
   if (!kind) return null;
 
-  const item = { kind, title };
+  // Every #dropin event gets the standard title, whatever it's called in the calendar.
+  const item = { kind, title: kind === 'dropin' ? 'Members Drop-in Session' : title };
   if (ev.isAllDayEvent()) {
     const s = ev.getAllDayStartDate();
     const last = new Date(ev.getAllDayEndDate().getTime() - 864e5); // end date is exclusive

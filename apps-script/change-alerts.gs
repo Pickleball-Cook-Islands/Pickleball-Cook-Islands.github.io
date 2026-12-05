@@ -14,7 +14,8 @@
  * subject starts with "TODAY:" so people notice it.
  *
  * Not emailed: changes to events in later weeks (the Sunday email covers those),
- * events that have already finished, title or description edits, events with
+ * events that have already finished, title or description edits (including a title
+ * edit that splits a recurring series, see diffChanges_), events with
  * #quiet in their description, and private events (no type tag, so not on the site).
  * Adding a type tag to an event counts as adding it; removing it counts as cancelling it.
  *
@@ -23,7 +24,9 @@
  */
 
 // The shared calendar's ID (the same as CALENDAR_ID in events-feed.gs).
+// Leave '' to use the main calendar of the account running the script (like events-feed.gs).
 const CALENDAR_ID = '';
+const CAL_ID_ = CALENDAR_ID || 'primary';
 
 const CHECK_EVERY_MINUTES = 5;   // how often the calendar is checked (Apps Script allows 1, 5, 10, 15 or 30)
 const SETTLE_MINUTES = 30;       // wait this long after the last edit before emailing
@@ -31,7 +34,6 @@ const TODAY_SETTLE_MINUTES = 10; // shorter wait when a change affects today's s
 
 /** Run once from the editor (and again after changing CHECK_EVERY_MINUTES): starts the check and records the calendar as it is now. */
 function setupChangeAlerts() {
-  if (!CALENDAR_ID) throw new Error('Set CALENDAR_ID at the top of change-alerts.gs.');
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'checkChanges')
     .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('checkChanges').timeBased().everyMinutes(CHECK_EVERY_MINUTES).create();
@@ -137,7 +139,6 @@ function checkChanges() {
 
 /** Called by sendWeekly() after the Sunday email: subscribers now know the week as it stands. */
 function rebaselineChanges_() {
-  if (!CALENDAR_ID) return;
   const win = changeWindow_(new Date());
   saveBase_(win.key, snapshot_(win));
   PropertiesService.getScriptProperties().setProperty('LAST_WEEKLY', win.key);
@@ -160,7 +161,7 @@ function snapshot_(win) {
   const out = {};
   let pageToken;
   do {
-    const res = Calendar.Events.list(CALENDAR_ID, {
+    const res = Calendar.Events.list(CAL_ID_, {
       timeMin: win.min.toISOString(), timeMax: win.max.toISOString(),
       singleEvents: true, maxResults: 250, pageToken
     });
@@ -196,7 +197,8 @@ function apiItem_(ev) {
   const end = allDay ? new Date(ev.end.date + 'T00:00:00-10:00') : new Date(ev.end.dateTime);
   const clock = d => fmt_(d, 'h:mma').toLowerCase();
   const item = {
-    kind, title, date: fmt_(start, 'yyyy-MM-dd'),
+    kind, title: kind === 'dropin' ? 'Members Drop-in Session' : title, // same standard title as events-feed.gs
+    date: fmt_(start, 'yyyy-MM-dd'),
     s: start.toISOString(), e: end.toISOString(), u: ev.updated || '',
     loc: String(ev.location || '').trim()
   };
@@ -224,6 +226,20 @@ function diffChanges_(was, now, at) {
     const o = was[id];
     if (!now[id] && !o.quiet && upcoming(o)) out.push({ type: 'cancelled', was: o });
   });
+  // A "cancelled" and an "added" event at the same time and venue are the same session under a new
+  // event ID, not a real change. Google Calendar does this when a recurring event is edited with
+  // "This and following events" (e.g. a title change): it splits the series and the later sessions
+  // get new IDs. Drop such pairs so title edits never send an email.
+  const slot = x => x.s + '|' + x.e + '|' + x.loc;
+  const added = {};
+  out.forEach((c, i) => { if (c.type === 'added') (added[slot(c.now)] = added[slot(c.now)] || []).push(i); });
+  const drop = new Set();
+  out.forEach((c, i) => {
+    if (c.type !== 'cancelled') return;
+    const match = (added[slot(c.was)] || []).find(j => !drop.has(j));
+    if (match !== undefined) { drop.add(i); drop.add(match); }
+  });
+  for (let i = out.length - 1; i >= 0; i--) if (drop.has(i)) out.splice(i, 1);
   const ord = { cancelled: 0, moved: 1, added: 2 };
   return out.sort((a, b) => (a.now || a.was).s.localeCompare((b.now || b.was).s) || ord[a.type] - ord[b.type]);
 }

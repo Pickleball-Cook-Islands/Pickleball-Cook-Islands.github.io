@@ -104,7 +104,7 @@ an upcoming event is **added**, **cancelled** (deleted from the calendar), or **
   "TODAY: Members Drop-in Session, 11:00am at TSA", and the email shows any note from the description
   (such as "4 courts, sharing with Tereora College"). Get the details right before saving, since there's less time to fix them.
 - **Not emailed:** changes to later weeks (the next Sunday email covers them), events that have already finished,
-  title or description edits, events with `#quiet` in the description (handy for test events), and private events
+  title or description edits (even on a repeating session edited with "This and following events"), events with `#quiet` in the description (handy for test events), and private events
   (no type tag, so not on the site either). Adding a type tag counts as adding the event; removing it counts as cancelling it.
 - **Sundays:** nothing is sent until that morning's week ahead email has gone out, since it already lists the week as it stands.
 - **Gmail's daily limit:** each change email goes to every subscriber, so several in one day use the limit up quickly.
@@ -114,7 +114,8 @@ an upcoming event is **added**, **cancelled** (deleted from the calendar), or **
 
 1. In the "PCI week ahead email" project, click **+** next to Files › Script, name it `change-alerts`, and paste in
    [`change-alerts.gs`](change-alerts.gs).
-2. Set `CALENDAR_ID` at the top to the shared calendar's ID (the same as in the events feed script).
+2. Set `CALENDAR_ID` at the top to the shared calendar's ID (the same as in the events feed script), or leave it `''`
+   to use the main calendar of the account running the script.
 3. Click **+** next to Services › **Google Calendar API** › Add.
 4. Pick `setupChangeAlerts` in the toolbar and press Run. Allow access when asked. This starts the 5-minute check and
    records the week as it is now, so existing events don't count as new.
