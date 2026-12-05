@@ -32,7 +32,8 @@ Then open http://localhost:8000/preview.html in a browser (http://localhost:8000
 | `index.html` | The "coming soon" page, until launch | At launch (see [Going live](#going-live)) |
 | `preview.html` | The club site: page, styles and script (becomes `index.html` at launch) | Edit the content block at the top of the script (between `EDIT CONTENT HERE` and `END CONTENT`) for events (until the Google Calendar feed is switched on), news, fees, venues, the list of leagues and the homepage photo carousel (`HERO_PHOTOS`) |
 | `email.html` | Week ahead email: the sign-up form, and the page confirm and unsubscribe links open ([apps-script/WEEKLY-EMAIL.md](apps-script/WEEKLY-EMAIL.md)) | Rarely |
-| `apps-script/` | Google Apps Scripts: the events feed from the club's Google Calendar ([apps-script/README.md](apps-script/README.md)) and the Sunday week ahead email ([apps-script/WEEKLY-EMAIL.md](apps-script/WEEKLY-EMAIL.md)) | Rarely; admins use Google Calendar |
+| `gear.html` | Gear Swap: the page the committee's approve and mark-as-sold buttons open ([apps-script/GEAR-SWAP.md](apps-script/GEAR-SWAP.md)) | Rarely |
+| `apps-script/` | Google Apps Scripts: the events feed from the club's Google Calendar ([apps-script/README.md](apps-script/README.md)), the Sunday week ahead email ([apps-script/WEEKLY-EMAIL.md](apps-script/WEEKLY-EMAIL.md)) and Gear Swap ([apps-script/GEAR-SWAP.md](apps-script/GEAR-SWAP.md)) | Rarely; admins use Google Calendar |
 | `assets/img/` | Logo and artwork, `hof/` Hall of Fame photos | Rarely |
 | `assets/img/photos/` | `hero/`: homepage carousel (`hero/spare/` holds unused ones to swap in); one folder per album (`club-days/`, `world-cup-2026/`) | When adding photos |
 | `leagues/league.html` | The league page shared by every league: layout, styling and logic | Rarely, only to change how leagues work |
@@ -69,9 +70,9 @@ Keep the commas and quote marks exactly as they are. If the page shows "Could no
 
 ## Security
 
-- **Content security policy.** Each page has a `Content-Security-Policy` meta tag near the top. It only lets the page load scripts and images from this site, fonts from Google Fonts, and data from the Apps Script feed and email scripts. If you add something from another site (an embedded map or video, an image hosted elsewhere, a new script URL), add that site to the policy on that page, or the browser will block it. Check the browser console for "Content Security Policy" errors.
+- **Content security policy.** Each page has a `Content-Security-Policy` meta tag near the top. It only lets the page load scripts and images from this site, fonts from Google Fonts, data from the Apps Script feeds and email scripts, and (on `preview.html`) Gear Swap photos from Google Drive. If you add something from another site (an embedded map or video, an image hosted elsewhere, a new script URL), add that site to the policy on that page, or the browser will block it. Check the browser console for "Content Security Policy" errors.
 - **Links and images in content** must be web links (`https://`) or, on the main page, files in this repository. In a `league.json`, only web links work. Anything else (for example `javascript:` links) is dropped.
-- **Apps Script web apps** run as the club account. Never add an HtmlService page to the week ahead email project (see [apps-script/WEEKLY-EMAIL.md](apps-script/WEEKLY-EMAIL.md)).
+- **Apps Script web apps** run as the club account. Never add an HtmlService page to the week ahead email project or the PCI Forms (Gear Swap) project (see [apps-script/WEEKLY-EMAIL.md](apps-script/WEEKLY-EMAIL.md) and [apps-script/GEAR-SWAP.md](apps-script/GEAR-SWAP.md)).
 - `main` is the live site: anything merged there is public within minutes.
 
 ## Privacy
@@ -83,5 +84,6 @@ This repository is public. Everything in a `league.json`, including subs' phone 
 1. Delete the coming soon `index.html` and rename `preview.html` to `index.html`.
 2. In `index.html` and `leagues/league.html`, remove the `<meta name="robots" content="noindex">` line.
 3. In `leagues/league.html`, change the three `../preview.html` links back to `../`.
+   In `gear.html` and `apps-script/gear-swap-admin.gs` (`SITE_GEAR_URL`), change `preview.html#gear` to `#gear`.
 4. Replace the test events, news and info with the real content.
 

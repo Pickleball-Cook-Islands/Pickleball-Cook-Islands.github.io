@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -801,8 +801,11 @@ const HOF=[
   {kind:'biz',title:'Business House Championship',when:'2025',divs:[{champ:{team:'Pearl Smashers',players:'Nancy Kora, Christine Newnham, Tamuera Nehnham, Matty Beasley, James Kora & Kora Kora',img:'biz25'},ru:{team:'Dinks At Uke',players:'SeanT Smith, Metua, Ash Steele, Miranda Smith, Mike Steele, Maurice Miller, Mackenzi Wichman & James Miller',img:'biz25r'}}]}
 ];
 
-// Gear Swap. Filled from the listings sheet (approved, not sold, under 30 days old).
+// Gear Swap. Listings come from the Gear Swap Admin web app (apps-script/gear-swap-admin.gs, see GEAR-SWAP.md):
+// approved, not sold, under 30 days old. Set GEAR_FEED_URL to that web app's /exec URL followed by ?a=listings.
+// While it is '', LISTINGS below is shown instead (keep it [] unless testing).
 const GEAR_FORM_URL='https://forms.gle/Eq2Bvfb26d1yoV5G7';
+const GEAR_FEED_URL='https://script.google.com/macros/s/AKfycbzDEW4IQTatI0VTDmaFXDHpNZy4vyEPzcx6UlJdAMqW0dBKFRfVD3SLbqPlMwDqWrM/exec?a=listings';
 const LISTINGS=[];
 
 const DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -884,12 +887,29 @@ function itemCard(l){
     <h3>${esc(l.title)}</h3><div class="chips"><span>${esc(l.cat)}</span><span class="${l.cond==='New'?'new':''}">${esc(l.cond)}</span></div>
     <p>${esc(l.desc)}</p><div class="who">Listed by <b>${esc(l.name)}</b>${ago!==null?` · ${ago===0?'today':ago===1?'yesterday':ago+' days ago'}`:''}</div>
     ${shown?`<div class="contact">${shown}</div>`:''}<div class="acts">${acts.join('')}</div></div></article>`}
-function liveListings(){return LISTINGS.filter(l=>{const d=parse(l.date);return !d||(today-d)/864e5<=30})}
+// Gear feed: loaded the first time the Gear Swap page opens. Shows the saved copy straight away, then refreshes.
+let GEAR=null,gearState='idle';
+const GEAR_FEED=(()=>{try{const q=new URLSearchParams(location.search).get('gear');if(q&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return q}catch(_){}return GEAR_FEED_URL})();
+const okListing=l=>l&&typeof l==='object'&&typeof l.title==='string'&&l.title&&typeof l.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(l.date);
+function loadGear(){if(!GEAR_FEED||gearState!=='idle')return;
+  try{const c=JSON.parse(localStorage.getItem('pci_gear')||'null');if(c&&c.url===GEAR_FEED&&Array.isArray(c.listings))GEAR=c.listings}catch(_){}
+  gearState=GEAR?'ok':'loading';
+  fetch(GEAR_FEED,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+    if(!j||!Array.isArray(j.listings))throw new Error(j&&j.error||'Bad feed');
+    const same=JSON.stringify(j.listings)===JSON.stringify(GEAR);GEAR=j.listings;gearState='ok';
+    try{localStorage.setItem('pci_gear',JSON.stringify({url:GEAR_FEED,listings:GEAR}))}catch(_){}
+    if(!same&&cur==='gear')render()
+  }).catch(err=>{console.warn('Gear feed:',err);if(!GEAR){gearState='error';if(cur==='gear')render()}})}
+function liveListings(){const src=GEAR_FEED?(GEAR||[]):LISTINGS;
+  return src.filter(okListing).map(l=>({...l,contact:Array.isArray(l.contact)?l.contact.map(String):[]})).filter(l=>{const d=parse(l.date);return !d||(today-d)/864e5<=30})}
 function viewGear(){
   const btn=GEAR_FORM_URL?`<a class="btn wide" href="${esc(GEAR_FORM_URL)}" target="_blank" rel="noopener">List an item</a>`:`<span class="btn wide off">Listing form opening soon</span>`;
+  loadGear();
   const all=liveListings();const cats=['All',...new Set(all.map(l=>l.cat))];
   const list=all.filter(l=>gearCat==='All'||l.cat===gearCat);
   let h=`<div class="gear-top"><h2>Gear Swap</h2><p>Buy, sell and swap pickleball gear, new and used. Contact sellers directly. PCI doesn't handle payments.</p>${btn}</div>`;
+  if(GEAR_FEED&&gearState==='loading')return h+'<p class="note">Loading listings…</p>';
+  if(GEAR_FEED&&gearState==='error')return h+`<p class="note">Couldn't load the listings right now. Try again shortly, or check our <a href="${FB}" target="_blank" rel="noopener">Facebook page</a>.</p>`;
   if(!all.length)return h+`<div class="gear-empty"><h3>No gear listed yet</h3><p>Be the first to list a paddle, balls, shoes or a bag.</p><ol><li>Tap <b>List an item</b> and add a photo, price and how to reach you.</li><li>The committee checks it, usually within a day.</li><li>It shows up here for 30 days.</li></ol></div>`;
   if(cats.length>2)h+=`<div class="filters">${cats.map(c=>`<button data-gc="${esc(c)}" class="${gearCat===c?'on':''}">${esc(c)}</button>`).join('')}</div>`;
   return h+`<div class="gear-grid">${list.map(itemCard).join('')}</div>`}
