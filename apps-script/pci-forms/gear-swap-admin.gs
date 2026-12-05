@@ -2,7 +2,7 @@
  * Pickleball Cook Islands: Gear Swap admin.
  *
  * Lives in the "PCI Forms" Apps Script project (file name: GearSwapAdmin), owned by
- * pickleballcookislands@gmail.com. Setup and testing: apps-script/GEAR-SWAP.md.
+ * pickleballcookislands@gmail.com. Setup and testing: apps-script/pci-forms/README.md.
  *
  * - Every new listing: an email to NOTIFY with the details, photo link and an
  *   "Approve listing" button.
@@ -52,7 +52,7 @@ function setupGearSwapAdmin() {
     .onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(18).inTimezone(TZ).create();
 
   if (!ScriptApp.getService().getUrl()) {
-    Logger.log('Deploy the web app first (see GEAR-SWAP.md), then run this again.');
+    Logger.log('Deploy the web app first (see README.md), then run this again.');
   } else {
     Logger.log('All set. Approval emails go to ' + NOTIFY + '. Listings feed: ' + ScriptApp.getService().getUrl() + '?a=listings');
   }

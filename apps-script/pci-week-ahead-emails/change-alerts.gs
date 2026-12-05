@@ -1,7 +1,7 @@
 /**
  * Pickleball Cook Islands: schedule change alerts.
  *
- * Add this as a second file in the "PCI week ahead email" Apps Script project
+ * Add this as a second file in the "PCI Week Ahead Emails" Apps Script project
  * (it uses the subscriber list, email design and helpers in weekly-email.gs).
  *
  * Every 5 minutes it compares the calendar's current week (Monday to Saturday,

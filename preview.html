@@ -525,10 +525,10 @@ const leagueUrl=id=>'leagues/league.html?l='+encodeURIComponent(id||LEAGUES[0].i
 const FB='https://www.facebook.com/profile.php?id=61572906476405';
 
 // Events come from the club's Google Calendar once CAL_FEED_URL is set to the Apps Script web app URL
-// (see apps-script/README.md). While it is '', the lists below (DROPINS, DROPIN_CHANGES, EVENTS) are used instead.
+// (see apps-script/pci-events-feed/README.md). While it is '', the lists below (DROPINS, DROPIN_CHANGES, EVENTS) are used instead.
 const CAL_FEED_URL='https://script.google.com/macros/s/AKfycbyZUnUIvZzfO74bNgzacGXwDpkucXIn9DxVYVYzQZkncesPgE4IXhdwp75ZJErEiIE/exec';
 
-// Week ahead email: the sign-up page (email.html, see apps-script/WEEKLY-EMAIL.md). '' hides the sign-up buttons.
+// Week ahead email: the sign-up page (email.html, see apps-script/pci-week-ahead-emails/README.md). '' hides the sign-up buttons.
 const SUBSCRIBE_URL='email.html';
 
 // Members drop-in sessions (weekly). day: 0=Sun..6=Sat. Shown 4 weeks ahead.
@@ -801,7 +801,7 @@ const HOF=[
   {kind:'biz',title:'Business House Championship',when:'2025',divs:[{champ:{team:'Pearl Smashers',players:'Nancy Kora, Christine Newnham, Tamuera Nehnham, Matty Beasley, James Kora & Kora Kora',img:'biz25'},ru:{team:'Dinks At Uke',players:'SeanT Smith, Metua, Ash Steele, Miranda Smith, Mike Steele, Maurice Miller, Mackenzi Wichman & James Miller',img:'biz25r'}}]}
 ];
 
-// Gear Swap. Listings come from the Gear Swap Admin web app (apps-script/gear-swap-admin.gs, see GEAR-SWAP.md):
+// Gear Swap. Listings come from the Gear Swap Admin web app (apps-script/pci-forms/gear-swap-admin.gs, see apps-script/pci-forms/README.md):
 // approved, not sold, under 30 days old. Set GEAR_FEED_URL to that web app's /exec URL followed by ?a=listings.
 // While it is '', LISTINGS below is shown instead (keep it [] unless testing).
 const GEAR_FORM_URL='https://forms.gle/Eq2Bvfb26d1yoV5G7';

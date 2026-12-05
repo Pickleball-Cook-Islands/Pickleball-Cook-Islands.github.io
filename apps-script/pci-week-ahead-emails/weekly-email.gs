@@ -6,7 +6,7 @@
  * from the same calendar feed the website uses (events-feed.gs), so the email
  * always matches the site.
  *
- * Setup is in apps-script/WEEKLY-EMAIL.md. In short: new Apps Script project in
+ * Setup is in apps-script/pci-week-ahead-emails/README.md. In short: new Apps Script project in
  * the club account, paste this file, set FEED_URL and SITE_URL, run setup(),
  * deploy as a web app (Execute as: Me, Who has access: Anyone), and put the
  * /exec URL in WEB_APP_URL in email.html on the website.
@@ -229,7 +229,7 @@ function sendWeekly() {
     'Run sendWeekly again from the script editor tomorrow to send the rest.');
   if (failed.length) problems.push('These sends failed:\n' + failed.join('\n'));
   if (subs.length >= WARN_AT) problems.push(`There are ${subs.length} confirmed subscribers. A free Gmail account can send about 100 emails a day, ` +
-    'so it is time to plan a bigger sending option (see apps-script/WEEKLY-EMAIL.md).');
+    'so it is time to plan a bigger sending option (see apps-script/pci-week-ahead-emails/README.md).');
   if (problems.length && MailApp.getRemainingDailyQuota() > 0) {
     MailApp.sendEmail(ADMIN_EMAIL || Session.getEffectiveUser().getEmail(),
       'PCI week ahead email: needs attention', problems.join('\n\n'));

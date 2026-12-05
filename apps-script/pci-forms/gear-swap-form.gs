@@ -4,7 +4,7 @@
  * Already run: the live form (https://forms.gle/Eq2Bvfb26d1yoV5G7) and the
  * "PCI Gear Swap Listings" sheet were made with this. It's kept here as a record
  * and to rebuild them if ever needed. Changing this file doesn't change the live
- * form: edit that in Google Forms (see apps-script/GEAR-SWAP.md).
+ * form: edit that in Google Forms (see apps-script/pci-forms/README.md).
  *
  * HOW TO USE (one time, on a computer):
  * 1. Sign in to Google as pickleballcookislands@gmail.com
@@ -16,7 +16,7 @@
  *      - Click "+" (Add question) right after "Description"
  *      - Type: File upload  · Title: Photo of your item
  *      - Allow only: Image · Max files: 3 · Max size: 10 MB · Required: on
- * 6. Set up gear-swap-admin.gs (see GEAR-SWAP.md). Its setupGearSwapAdmin adds
+ * 6. Set up gear-swap-admin.gs (see README.md). Its setupGearSwapAdmin adds
  *    the Approved / Sold / Token columns. (addAdminColumns below is the older way.)
  */
 

@@ -20,7 +20,7 @@
   - gear.html?a=sold&t=<token>      mark a listing as sold
   The page shows the item first; nothing changes until the Confirm button is pressed, so email
   link scanners can't approve or sell anything. Requests go to the Gear Swap Admin Apps Script
-  (doPost in apps-script/gear-swap-admin.gs, see apps-script/GEAR-SWAP.md).
+  (doPost in apps-script/pci-forms/gear-swap-admin.gs, see apps-script/pci-forms/README.md).
 -->
 <style>
 :root{--bg:#061D01;--fg:#FFFFFF;--mute:#9CB893;--acc:#39FF14;--ink:#061D01;--tj:#F2DA1A;color-scheme:dark}
@@ -55,7 +55,7 @@ a.btn.alt{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var
   <a id="gear" class="btn alt" href="preview.html#gear" hidden>See Gear Swap</a>
 </main>
 <script>
-/* The Gear Swap Admin Apps Script web app's /exec URL (see apps-script/GEAR-SWAP.md). */
+/* The Gear Swap Admin Apps Script web app's /exec URL (see apps-script/pci-forms/README.md). */
 var GEAR_ADMIN_URL = 'https://script.google.com/macros/s/AKfycbzDEW4IQTatI0VTDmaFXDHpNZy4vyEPzcx6UlJdAMqW0dBKFRfVD3SLbqPlMwDqWrM/exec';
 
 (function () {

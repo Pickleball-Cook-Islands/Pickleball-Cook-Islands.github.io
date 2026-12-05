@@ -20,7 +20,7 @@
   - email.html?a=confirm&t=<token>        confirm button (link in the confirmation email)
   - email.html?a=unsub&t=<token>          unsubscribe button (link in every email)
   Nothing changes until a button is pressed, so email link scanners can't confirm or unsubscribe
-  anyone. Requests go to the "PCI week ahead email" Apps Script (doPost in apps-script/weekly-email.gs).
+  anyone. Requests go to the "PCI Week Ahead Emails" Apps Script (doPost in apps-script/pci-week-ahead-emails/weekly-email.gs).
 -->
 <style>
 :root{--bg:#061D01;--fg:#FFFFFF;--mute:#9CB893;--acc:#39FF14;--ink:#061D01;color-scheme:dark}
@@ -66,7 +66,7 @@ a.btn.alt{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var
   <a id="home" class="btn alt" href="./" hidden>Pickleball Cook Islands</a>
 </main>
 <script>
-/* The "PCI week ahead email" Apps Script web app (WEB_APP_URL in apps-script/weekly-email.gs). */
+/* The "PCI Week Ahead Emails" Apps Script web app (WEB_APP_URL in apps-script/pci-week-ahead-emails/weekly-email.gs). */
 var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbygABt_F5pdJfIzsPvf0z9LdrEYliDw_qEt_P-MunlyJ0N858A3SiwN6wDTUWjfWiki/exec';
 
 (function () {

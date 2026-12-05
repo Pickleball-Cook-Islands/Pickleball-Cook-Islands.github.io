@@ -9,7 +9,7 @@ button. Approved listings show on the website's Gear Swap page for 30 days, or u
 | Listings sheet | "PCI Gear Swap Listings" in the club Google Drive. Columns from the form, plus **Approved**, **Sold** and a hidden **Token** |
 | [`gear-swap-form.gs`](gear-swap-form.gs) | Made the form and sheet. Already run; kept as a record |
 | [`gear-swap-admin.gs`](gear-swap-admin.gs) | The "GearSwapAdmin" file in the **PCI Forms** Apps Script project: approval and weekly emails, the website's listings feed, and the approve / sold actions |
-| [`../gear.html`](../gear.html) | The page the email buttons open, with the Confirm button |
+| [`gear.html`](../../gear.html) | The page the email buttons open, with the Confirm button |
 
 All of it belongs to pickleballcookislands@gmail.com.
 

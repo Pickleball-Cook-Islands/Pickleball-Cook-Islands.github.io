@@ -4,7 +4,7 @@
  * Reads the club's shared Google Calendar and returns the upcoming events as
  * JSON for the website (preview.html loads it from CAL_FEED_URL).
  *
- * Setup is in apps-script/README.md. In short: paste this file into a new
+ * Setup is in apps-script/pci-events-feed/README.md. In short: paste this file into a new
  * Apps Script project owned by the account that owns the calendar, set
  * CALENDAR_ID below, then Deploy > New deployment > Web app, Execute as: Me,
  * Who has access: Anyone.
