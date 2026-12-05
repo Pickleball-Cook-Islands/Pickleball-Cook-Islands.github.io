@@ -20,13 +20,13 @@ Do this in the account that should send the emails (the club Gmail for the live 
 
 1. Go to <https://script.google.com> › New project. Name it "PCI Week Ahead Emails".
    Replace the contents of `Code.gs` with [`weekly-email.gs`](weekly-email.gs).
-2. At the top, set `FEED_URL` to the events feed's `/exec` URL (the same as `CAL_FEED_URL` in `preview.html`)
+2. At the top, set `FEED_URL` to the events feed's `/exec` URL (the same as `CAL_FEED_URL` in `index.html`)
    and `SITE_URL` to the website's address. Set `ADMIN_EMAIL` if warnings should go somewhere other than this account.
 3. Pick `setup` in the toolbar and press Run. Allow access when asked (sheets, email and running on a schedule).
    The Execution log shows the link to **the subscribers sheet**. It's also in your Google Drive.
 4. Deploy › New deployment › **Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy and copy the `/exec` URL.
 5. In [`email.html`](../../email.html), set `WEB_APP_URL` to that URL and merge to `main`.
-6. In `preview.html`, `SUBSCRIBE_URL` is `'email.html'`, so the site shows "Get the week ahead by email" on the homepage
+6. In `index.html`, `SUBSCRIBE_URL` is `'email.html'`, so the site shows "Get the week ahead by email" on the homepage
    and the Events tab. Set it to `''` to hide the sign-up buttons.
 
 `setup` only runs once. Running it again just logs the sheet link.

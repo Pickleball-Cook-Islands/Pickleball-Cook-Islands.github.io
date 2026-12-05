@@ -15,7 +15,7 @@
  * sendWeekly() stops before the limit and emails ADMIN_EMAIL a warning.
  */
 
-// The events feed's /exec URL (the same as CAL_FEED_URL in preview.html).
+// The events feed's /exec URL (the same as CAL_FEED_URL in index.html).
 const FEED_URL = 'https://script.google.com/macros/s/AKfycbyZUnUIvZzfO74bNgzacGXwDpkucXIn9DxVYVYzQZkncesPgE4IXhdwp75ZJErEiIE/exec';
 // This script's own web app URL (ends in /exec) goes in WEB_APP_URL in email.html on the website,
 // which sends confirm / unsubscribe requests here. The script itself doesn't need it.

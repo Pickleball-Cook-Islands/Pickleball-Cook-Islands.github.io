@@ -5,7 +5,7 @@ button. Approved listings show on the website's Gear Swap page for 30 days, or u
 
 | Piece | Where |
 |---|---|
-| Listing form | https://forms.gle/Eq2Bvfb26d1yoV5G7 (`GEAR_FORM_URL` in `preview.html`) |
+| Listing form | https://forms.gle/Eq2Bvfb26d1yoV5G7 (`GEAR_FORM_URL` in `index.html`) |
 | Listings sheet | "PCI Gear Swap Listings" in the club Google Drive. Columns from the form, plus **Approved**, **Sold** and a hidden **Token** |
 | [`gear-swap-form.gs`](gear-swap-form.gs) | Made the form and sheet. Already run; kept as a record |
 | [`gear-swap-admin.gs`](gear-swap-admin.gs) | The "GearSwapAdmin" file in the **PCI Forms** Apps Script project: approval and weekly emails, the website's listings feed, and the approve / sold actions |
@@ -44,7 +44,7 @@ Token column. Anyone holding a token can approve or sell that listing, so tokens
 5. **Deploy › Manage deployments**, click the pencil on the existing web app, set **Version: New version**, and click
    **Deploy**. The web app URL stays the same. Copy it (it ends in `/exec`).
 6. In this repository, set the URL in two places:
-   - `preview.html`: `GEAR_FEED_URL = '<the /exec URL>?a=listings'`
+   - `index.html`: `GEAR_FEED_URL = '<the /exec URL>?a=listings'`
    - `gear.html`: `GEAR_ADMIN_URL = '<the /exec URL>'`
 
    Commit and push.
@@ -69,7 +69,7 @@ In the PCI Forms project:
 - **sendTestEmail** re-sends the approval email for the last row in the sheet.
 
 To try the website against a different feed while running it locally, open
-`http://localhost:8000/preview.html?gear=<feed URL>#gear` (this only works on localhost).
+`http://localhost:8000/?gear=<feed URL>#gear` (this only works on localhost).
 
 ## Never add an HtmlService page
 

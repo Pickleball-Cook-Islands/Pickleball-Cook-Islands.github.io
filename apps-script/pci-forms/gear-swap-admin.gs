@@ -27,7 +27,7 @@
 var GEAR_SHEET_ID = '12fCJZqlnd8ao5NOermNNHgA9jvQktRD69ai6HMI7ag4';
 var NOTIFY = 'pickleballcookislands@gmail.com';          // add more separated by commas
 var TZ = 'Pacific/Rarotonga';
-var SITE_GEAR_URL = 'https://pickleballcookislands.com/preview.html#gear'; // drop preview.html when the site goes live
+var SITE_GEAR_URL = 'https://pickleballcookislands.com/#gear';
 var GEAR_PAGE_URL = 'https://pickleballcookislands.com/gear.html'; // the approve / sold confirm page
 var LIVE_DAYS = 30;          // listings show on the website for this many days
 var FEED_CACHE_SECONDS = 300; // the feed is rebuilt at most every 5 minutes (approving clears it straight away)
