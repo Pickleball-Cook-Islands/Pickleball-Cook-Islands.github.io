@@ -100,7 +100,11 @@ html[data-mode=light] .wkg.alt{background:#DCE9CF;border-color:#C3D8B1}
 .tag.now{background:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px currentColor}
 a.tag{text-decoration:none}a.tag:hover{filter:brightness(1.1)}.tag.now.live::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 5px 1px 0;vertical-align:middle}
 .tag.league{background:var(--tj);color:var(--ink)} .tag.dropin{background:var(--acc);color:var(--ink)}
-a.tag.dropin{font-size:14px;padding:3px 10px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}a.tag.dropin::after{content:' \2197';text-decoration:none;display:inline-block;margin-left:3px} .tag.special{background:var(--pink);color:#fff} .tag.tourn{background:var(--cio-pink);color:var(--cio-bg)} .tag.social{background:var(--bg3);color:var(--fg)}
+a.tag.maplink{display:inline-flex;align-items:center;gap:5px;font-size:14px;padding:4px 12px 4px 9px;border-radius:999px;background:rgba(57,255,20,.14);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(57,255,20,.35);transition:box-shadow .15s}
+html[data-mode=light] a.tag.maplink{background:#E2F0D3;box-shadow:inset 0 0 0 1px #BFD9A8}
+html[data-mode=light] a.tag.maplink:hover,html[data-mode=light] a.tag.maplink:focus-visible{box-shadow:inset 0 0 0 2px #061D01}
+a.tag.maplink svg{width:14px;height:14px;flex:none;color:var(--acc)}
+a.tag.maplink:hover,a.tag.maplink:focus-visible{box-shadow:inset 0 0 0 2px var(--acc);filter:none}a.tag.maplink:focus-visible{outline:2px solid var(--acc);outline-offset:2px} .tag.special{background:var(--pink);color:#fff} .tag.tourn{background:var(--cio-pink);color:var(--cio-bg)} .tag.social{background:var(--bg3);color:var(--fg)}
 .ev.dropin h3,.ev.dropin .dt b{color:var(--acc)}
 .ev.special{background:var(--pink-bg);border:2px solid var(--pink);box-shadow:0 0 14px rgba(250,0,190,.35)} .ev.special h3{color:var(--pink);font-size:24px} .ev.special .w{color:#fff}
 .ev.special .dt{background:var(--pink);color:#fff} .ev.special .dt i{color:#fff}
@@ -661,7 +665,7 @@ const KIND={league:"Trader Jack's Pickleball League",dropin:'Members drop-in',sp
 // Other kinds keep their type label, since the title alone doesn't say what kind of event it is.
 function evTags(e){const t=[];
   if(e.kind==='dropin'){
-    if(e.place){const v=VENUES[e.place];t.push(v?`<a class="tag dropin" href="${mapUrl(v)}" target="_blank" rel="noopener" title="Open ${esc(v.name)} in Google Maps">${esc(e.place)}</a>`:`<span class="tag dropin">${esc(e.place)}</span>`)}
+    if(e.place){const v=VENUES[e.place];t.push(v?`<a class="tag maplink" href="${mapUrl(v)}" target="_blank" rel="noopener" title="Open ${esc(v.name)} in Google Maps" aria-label="${esc(e.place)}: open in Google Maps (new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(e.place)}</a>`:`<span class="tag dropin">${esc(e.place)}</span>`)}
     if(e.date===iso(today)){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Pacific/Rarotonga'})),nm=now.getHours()*60+now.getMinutes(),[a,b]=evSpan(e);
       if(nm<b)t.push(nm>=a?'<span class="tag now live">On now</span>':'<span class="tag now">Today</span>')}}
   else t.push(`<span class="tag ${e.kind}">${KIND[e.kind]}</span>`);
