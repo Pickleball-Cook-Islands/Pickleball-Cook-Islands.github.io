@@ -39,10 +39,10 @@ description (see below) for anything the public should see. The site shows:
 
 | In Google Calendar | On the site |
 |---|---|
-| Title | Event title |
+| Title | Event title (every `#dropin` event shows as "Members Drop-in Session") |
 | Date and time (or all day) | Date and time, Rarotonga time. An all-day event over several days shows as e.g. "Mon 8 – Sat 13 Nov" |
 | Location | Venue. "TSA", "Telecom Sports Arena", "Avatea Hall" or "Apii Nikao School" link to that venue's map |
-| Description | Note under the event, plus the tags below |
+| Description | Only the tags below and league division lines. Any other text stays private: it isn't on the site, in the events feed or in the Sunday email |
 
 Put these tags anywhere in the description:
 

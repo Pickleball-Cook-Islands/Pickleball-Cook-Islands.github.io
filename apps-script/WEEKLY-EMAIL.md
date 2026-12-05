@@ -101,8 +101,8 @@ an upcoming event is **added**, **cancelled** (deleted from the calendar), or **
   An edit that's undone within that time sends nothing.
 - **Same-day changes** (a last-minute session, a session cancelled on the day) only wait **10 minutes**, so expect the email
   10–15 minutes after the last edit. The subject starts with **TODAY**, for example
-  "TODAY: Members Drop-in Session, 11:00am at TSA", and the email shows any note from the description
-  (such as "4 courts, sharing with Tereora College"). Get the details right before saving, since there's less time to fix them.
+  "TODAY: Members Drop-in Session, 11:00am at TSA". Get the details right before saving, since there's less time to fix them.
+- **Descriptions are never emailed** (or shown on the site): only the tags and league division lines are used.
 - **Not emailed:** changes to later weeks (the next Sunday email covers them), events that have already finished,
   title or description edits (even on a repeating session edited with "This and following events"), events with `#quiet` in the description (handy for test events), and private events
   (no type tag, so not on the site either). Adding a type tag counts as adding the event; removing it counts as cancelling it.

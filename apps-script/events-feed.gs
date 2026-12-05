@@ -14,7 +14,8 @@
  *   #featured                                      show it as a big card
  *   #tbc                                           day not confirmed: show the month only
  *   Div 1 · 1pm (one line per division)            division chips on league days
- * Everything else in the description becomes the note on the event card.
+ * The rest of the description is never published: the feed is public (anyone with its URL
+ * can read it), so descriptions stay in the calendar for admins only.
  * Events with no type tag are private: they're left out of the feed completely,
  * so the same calendar can hold admin-only events (committee meetings, court
  * bookings) without them showing on the site or in emails.
@@ -91,13 +92,12 @@ function toItem(ev) {
   const lines = cleanDescription(ev.getDescription()).split('\n');
   const tags = {};
   const divs = [];
-  const note = [];
   lines.forEach(line => {
     line = line.replace(/#([a-z-]+)/gi, (m, t) => { tags[t.toLowerCase()] = 1; return ''; }).trim();
     if (!line) return;
     const d = /^div(?:ision)?\s*(\d)\b[^,;]{0,24}$/i.exec(line); // "Div 1 · 1pm", not a sentence about divisions
     if (d) divs.push([+d[1], line.replace(/^division/i, 'Div')]);
-    else note.push(line);
+    // Any other text is left out on purpose (see the note at the top).
   });
 
   const kind = Object.keys(tags).map(t => KINDS[t]).filter(Boolean)[0];
@@ -120,7 +120,6 @@ function toItem(ev) {
   if (tags.tbc) { item.date = item.date.slice(0, 7); delete item.time; }
   const place = (ev.getLocation() || '').trim();
   if (place) item.place = place;
-  if (note.length) item.note = note.join(' ');
   if (divs.length) item.divs = divs;
   if (tags.featured) item.big = 1;
   return item;

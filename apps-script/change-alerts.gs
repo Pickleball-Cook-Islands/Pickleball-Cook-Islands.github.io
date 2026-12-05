@@ -177,7 +177,7 @@ function snapshot_(win) {
 /** A calendar API event in the same shape as the events feed, plus what's needed to spot changes. Null if private (no type tag). */
 function apiItem_(ev) {
   const title = String(ev.summary || '').trim() || 'Untitled event';
-  const tags = {}, divs = [], note = [];
+  const tags = {}, divs = []; // the rest of the description is never emailed (as in events-feed.gs)
   String(ev.description || '')
     .replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
@@ -186,7 +186,6 @@ function apiItem_(ev) {
       if (!line) return;
       const d = /^div(?:ision)?\s*(\d)\b[^,;]{0,24}$/i.exec(line);
       if (d) divs.push([+d[1], line.replace(/^division/i, 'Div')]);
-      else note.push(line);
     });
   const KINDS = { league: 'league', dropin: 'dropin', 'drop-in': 'dropin', special: 'special', tournament: 'tourn', tourn: 'tourn', social: 'social' };
   const kind = Object.keys(tags).map(t => KINDS[t]).filter(Boolean)[0];
@@ -205,7 +204,6 @@ function apiItem_(ev) {
   if (!allDay) item.time = clock(start) + ' – ' + clock(end);
   if (item.loc) item.place = item.loc;
   if (divs.length) item.divs = divs;
-  if (note.length) item.note = note.join(' ').slice(0, 200);
   if (tags.quiet) item.quiet = 1;
   return item;
 }
@@ -321,7 +319,6 @@ function buildChanges_(changes, win) {
     const e = Object.assign({}, c.now || c.was);
     e.flag = CHANGE_FLAG[c.type];
     if (c.type === 'cancelled') e.struck = 1;
-    if (c.type === 'added') e.showNote = 1; // e.g. "4 courts, sharing with Tereora College"
     if (c.type === 'moved') {
       const o = c.was;
       e.was = (o.date !== e.date ? short(o.date) + ', ' : '') + [o.time, o.place ? place_(o.place) : ''].filter(Boolean).join(' · ');
@@ -346,7 +343,6 @@ function changesText_(changes, today) {
   return "Changes to this week's schedule:\n\n" + changes.map(c => {
     const e = c.now || c.was;
     let s = `${CHANGE_FLAG[c.type][0].toUpperCase()}: ${short(e.date)} · ${e.title}\n  ${[e.time, e.place ? place_(e.place) : ''].filter(Boolean).join(' · ')}`;
-    if (e.note && c.type !== 'cancelled') s += `\n  ${e.note}`;
     if (c.type === 'moved') s += `\n  Was: ${c.was.date !== e.date ? short(c.was.date) + ', ' : ''}${[c.was.time, c.was.place ? place_(c.was.place) : ''].filter(Boolean).join(' · ')}`;
     return s;
   }).join('\n\n');
