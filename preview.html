@@ -80,6 +80,13 @@ h2{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;margi
 .next .dt i{color:var(--acc)}
 
 /* events */
+.wkg{display:flex;flex-direction:column;gap:10px;margin-inline:-10px;padding:10px;border-radius:16px;border:1px solid transparent}
+.wkg.alt{background:#1A4A12;border-color:#2C5E22}
+html[data-mode=light] .wkg.alt{background:#DCE9CF;border-color:#C3D8B1}
+.tday{display:flex;flex-direction:column;gap:10px;border:2px solid var(--acc);border-radius:16px;padding:10px;background:var(--bg)}
+.tday-h{display:flex;align-items:baseline;gap:10px;padding:2px 4px 0;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);line-height:1}
+.tday-h span{font-size:15px;letter-spacing:.1em;color:var(--mute)}
+.tday .ev .dt,.tday .tag.now:not(.live){display:none}
 .month{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);margin:10px 0 -6px}
 .ev{display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .ev .txt{min-width:0;flex:1}
@@ -88,7 +95,10 @@ h2{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;margi
 .ev ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .ev li{font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bg3);color:var(--fg)}
 .tag{display:inline-block;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-bottom:4px}
-.tag.moved{background:#fff;color:var(--ink);margin-left:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.tags .tag{margin-bottom:0}
+.tag.moved{background:#fff;color:var(--ink)}
+.tag.now{background:none;color:var(--acc);box-shadow:inset 0 0 0 1.5px currentColor}
+a.tag{text-decoration:none}a.tag:hover{filter:brightness(1.1)}.tag.now.live::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 5px 1px 0;vertical-align:middle}
 .tag.league{background:var(--tj);color:var(--ink)} .tag.dropin{background:var(--acc);color:var(--ink)} .tag.special{background:var(--pink);color:#fff} .tag.tourn{background:var(--cio-pink);color:var(--cio-bg)} .tag.social{background:var(--bg3);color:var(--fg)}
 .ev.dropin h3,.ev.dropin .dt b{color:var(--acc)}
 .ev.special{background:var(--pink-bg);border:2px solid var(--pink);box-shadow:0 0 14px rgba(250,0,190,.35)} .ev.special h3{color:var(--pink);font-size:24px} .ev.special .w{color:#fff}
@@ -390,6 +400,7 @@ html[data-mode=light] .ev.league .dt{background:#FFFFFF}
 html[data-mode=light] .news.pk{color:#fff}
 /* Light mode: --ink is fluoro here, so text that sits on yellow, division colours or white uses dark ink instead */
 html[data-mode=light] .tag.league{background:#061D01;color:#F2DA1A}
+html[data-mode=light] .tag.moved{box-shadow:inset 0 0 0 1.5px #061D01}
 html[data-mode=light] .tag.moved,html[data-mode=light] .ev.league li,html[data-mode=light] .divlbl.d1,html[data-mode=light] .divlbl.d2{color:#061D01}
 html[data-mode=light] .ev.league li,html[data-mode=light] .divlbl.d1,html[data-mode=light] .divlbl.d2{box-shadow:inset 0 0 0 2px #061D01}
 html[data-mode=light] .plaque .medal{color:#061D01}
@@ -449,13 +460,18 @@ html[data-mode=light] .hof-hero svg *{fill:#C9A227;stroke:#C9A227}
 .dcar-nav .ar:active{transform:scale(.94)}
 .dcar-nav .ar:focus-visible{outline:3px solid #39FF14;outline-offset:2px}
 .dcar-nav .ar+.ar{margin-left:-2px}
-.wk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none}
+.wk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none}
 .wd{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:120px}
 .wd>b{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .wd.now{background:#061D01;border-color:#061D01;color:#fff}.wd.now>b{color:#39FF14}
 .wd.lg{border:2px solid #F2DA1A;padding:11px}
-.ws{display:block;background:var(--bg);border-radius:8px;padding:8px;font-size:14px;line-height:1.3}
-.ws i{display:block;font-style:normal;font-weight:600}
+.ws{position:relative;display:block;background:var(--bg);border-radius:8px;padding:8px;font-size:14px;line-height:1.25;cursor:default}
+.ws .wt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-bottom:3px}
+.ws i{font-style:normal;font-family:var(--body);font-weight:600;font-size:16px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ws .vb{font-family:var(--display);font-weight:700;font-size:11px;line-height:1;letter-spacing:.08em;padding:3px 5px 2px;border-radius:4px;box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ws:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vh{position:absolute;top:0;left:0;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#wstip{position:fixed;z-index:60;pointer-events:none;max-width:240px;background:#061D01;color:#fff;border:1px solid #39FF14;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .wd.now .ws{background:#39FF14;color:#061D01}
 .wd .ws.done,.wd.now .ws.done{background:none;color:inherit;opacity:.55;box-shadow:inset 0 0 0 1px currentColor}
 .wd .ws.done i{text-decoration:line-through}
@@ -520,6 +536,8 @@ const DROPINS=[
   {day:5,time:'5:00pm – 7:00pm',place:'Avatea Hall'}
 ];
 const DROPIN_WEEKS=4;
+// Every #dropin event is shown with this title, whatever it's called in the calendar.
+const DROPIN_TITLE='Members Drop-in Session';
 // One-off changes to a regular drop-in: same date + time, new place
 const DROPIN_CHANGES=[
   {date:'2026-10-23',time:'11:00am – 1:00pm',place:'Avatea Hall'}
@@ -560,8 +578,8 @@ const ALBUMS=[
 
 // Venues (Google Maps)
 const VENUES={
-  'TSA':{name:'Telecom Sports Arena',short:'TSA',area:'Nikao, Rarotonga',lat:-21.2072437,lng:-159.8087087,pid:'ChIJKRHOrrPRV3ER2Ri3OG7PyGM',about:'The indoor stadium in Nikao. Home of our Monday evening and weekday daytime drop-ins, plus special events like Pickle in Pink.',uses:[['dp','Members drop-ins'],['tj',"Trader Jack's Pickleball League"],['pk','Special events']]},
-  'Avatea Hall':{name:'Avatea Hall',short:'Apii Nikao School',area:'Tapatea Rd, Nikao, Rarotonga',lat:-21.2052822,lng:-159.8166034,pid:'ChIJVbMp80vQV3ERyKCId7zagzA',about:'The hall at Apii Nikao School. Home of our Friday evening drop-in and Saturday league games.',uses:[['dp','Members drop-ins'],['tj',"Trader Jack's Pickleball League"]]}
+  'TSA':{name:'Telecom Sports Arena',short:'TSA',badge:'TSA',area:'Nikao, Rarotonga',lat:-21.2072437,lng:-159.8087087,pid:'ChIJKRHOrrPRV3ER2Ri3OG7PyGM',about:'The indoor stadium in Nikao. Home of our Monday evening and weekday daytime drop-ins, plus special events like Pickle in Pink.',uses:[['dp','Members drop-ins'],['tj',"Trader Jack's Pickleball League"],['pk','Special events']]},
+  'Avatea Hall':{name:'Avatea Hall',short:'Apii Nikao School',badge:'Avatea',area:'Tapatea Rd, Nikao, Rarotonga',lat:-21.2052822,lng:-159.8166034,pid:'ChIJVbMp80vQV3ERyKCId7zagzA',about:'The hall at Apii Nikao School. Home of our Friday evening drop-in and Saturday league games.',uses:[['dp','Members drop-ins'],['tj',"Trader Jack's Pickleball League"]]}
 };
 const mapUrl=v=>`https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}&query_place_id=${v.pid}`;
 const dirUrl=v=>`https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lng}&destination_place_id=${v.pid}`;
@@ -613,7 +631,7 @@ function placeKey(p){if(!p)return p;const s=p.toLowerCase();
   for(const [k,v] of Object.entries(VENUES))if([k,v.name,v.short].some(n=>n&&s.includes(n.toLowerCase())))return k;
   return p.split(',')[0].trim()}
 function feedEvents(list){const lastDropin=new Date(today);lastDropin.setDate(lastDropin.getDate()+DROPIN_WEEKS*7);
-  return (list||[]).filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}(-\d{2})?$/.test(e.date)&&e.title&&Object.prototype.hasOwnProperty.call(KIND,e.kind)).map(e=>({...e,place:placeKey(e.place)}))
+  return (list||[]).filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}(-\d{2})?$/.test(e.date)&&e.title&&Object.prototype.hasOwnProperty.call(KIND,e.kind)).map(e=>({...e,title:e.kind==='dropin'?DROPIN_TITLE:e.title,place:placeKey(e.place)}))
     .filter(e=>e.kind!=='dropin'||parse(e.date)<lastDropin)}
 function loadFeed(){if(!FEED)return;
   try{const c=JSON.parse(localStorage.getItem('pci_events')||'null');if(c&&c.url===FEED&&Array.isArray(c.events))CAL=c.events}catch(_){}
@@ -630,7 +648,7 @@ function allEvents(){if(FEED){const key=e=>e.date.length===7?e.date+'-99':e.date
   const out=EVENTS.slice();
   for(let i=0;i<DROPIN_WEEKS*7;i++){const d=new Date(today);d.setDate(d.getDate()+i);
     if(EVENTS.some(e=>e.kind==='special'&&e.date===iso(d)))continue;
-    DROPINS.filter(x=>x.day===d.getDay()).forEach(x=>{const ch=DROPIN_CHANGES.find(c=>c.date===iso(d)&&c.time===x.time);out.push({date:iso(d),kind:'dropin',title:'Members Drop-in Session',time:x.time,place:ch?ch.place:x.place,moved:!!ch})})}
+    DROPINS.filter(x=>x.day===d.getDay()).forEach(x=>{const ch=DROPIN_CHANGES.find(c=>c.date===iso(d)&&c.time===x.time);out.push({date:iso(d),kind:'dropin',title:DROPIN_TITLE,time:x.time,place:ch?ch.place:x.place,moved:!!ch})})}
   const key=e=>e.date.length===7?e.date+'-99':e.date;
   const tm=e=>{const t=(e.time||'1:00pm').split('–')[0];const h=parseInt(t)%12;return /pm/.test(t)?h+12:h};
   return out.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:tm(a)-tm(b))}
@@ -639,13 +657,23 @@ function dateBlock(e){const d=parse(e.date);
   if(!d){const [y,m]=e.date.split('-');return `<div class="dt"><i>${MON[m-1]}</i><b>${y.slice(2)}</b><i>TBC</i></div>`}
   return `<div class="dt"><i>${DAY[d.getDay()]}</i><b>${d.getDate()}</b><i>${MON[d.getMonth()]}</i></div>`}
 const KIND={league:"Trader Jack's Pickleball League",dropin:'Members drop-in',special:'Special event',tourn:'Tournament',social:'Social'};
+// Card labels. Drop-ins: the venue (links to the map), plus "Today" / "On now" for today's session.
+// Other kinds keep their type label, since the title alone doesn't say what kind of event it is.
+function evTags(e){const t=[];
+  if(e.kind==='dropin'){
+    if(e.place){const v=VENUES[e.place];t.push(v?`<a class="tag dropin" href="${mapUrl(v)}" target="_blank" rel="noopener" title="Open ${esc(v.name)} in Google Maps">${esc(e.place)}</a>`:`<span class="tag dropin">${esc(e.place)}</span>`)}
+    if(e.date===iso(today)){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Pacific/Rarotonga'})),nm=now.getHours()*60+now.getMinutes(),[a,b]=evSpan(e);
+      if(nm<b)t.push(nm>=a?'<span class="tag now live">On now</span>':'<span class="tag now">Today</span>')}}
+  else t.push(`<span class="tag ${e.kind}">${KIND[e.kind]}</span>`);
+  if(e.moved)t.push('<span class="tag moved">Venue change</span>');
+  return t.length?`<div class="tags">${t.join('')}</div>`:''}
 function evCard(e){
   const chips=Array.isArray(e.divs)?`<ul>${e.divs.map(([n,t])=>`<li class="d${parseInt(n,10)||0}">${esc(t)}</li>`).join('')}</ul>`:'';
   const lg=e.kind==='league';
-  const pl=!lg&&e.place&&VENUES[e.place]?`<a href="${mapUrl(VENUES[e.place])}" target="_blank" rel="noopener">${esc(e.place)}</a>`:(e.place?esc(e.place):'');
+  const pl=e.kind==='dropin'?'':!lg&&e.place&&VENUES[e.place]?`<a href="${mapUrl(VENUES[e.place])}" target="_blank" rel="noopener">${esc(e.place)}</a>`:(e.place?esc(e.place):'');
   const w=[e.time?esc(e.time):'',pl].filter(Boolean).join(' · ');
   const open=lg?`<a class="ev ${e.kind}" href="${leagueUrl(e.league)}">`:`<div class="ev ${e.kind}${e.big?' big':''}">`;
-  return `${open}${dateBlock(e)}<div class="txt"><span class="tag ${e.kind}">${KIND[e.kind]}</span>${e.moved?'<span class="tag moved">Venue change</span>':''}<h3>${e.kind==='league'?`<img class="crab" src="${CRAB}" alt="">`:''}${esc(e.title)}</h3><div class="w">${w}</div>${chips}${e.note?`<div class="w">${esc(e.note)}</div>`:''}${lg?`<div class="golink">Fixtures &amp; ladders →</div>`:''}</div>${lg?'</a>':'</div>'}`}
+  return `${open}${dateBlock(e)}<div class="txt">${evTags(e)}<h3>${e.kind==='league'?`<img class="crab" src="${CRAB}" alt="">`:''}${esc(e.title)}</h3><div class="w">${w}</div>${chips}${lg?`<div class="golink">Fixtures &amp; ladders →</div>`:''}</div>${lg?'</a>':'</div>'}`}
 function newsCard(n){return `<article class="news${n.tj?' tj':''}${n.pink?' pk':''}"><div class="d">${esc(n.date)}</div><h3>${n.tj?`<img class="crab" src="${CRAB}" alt="">`:''}${esc(n.title)}</h3><p>${esc(n.text)}</p>${safeUrl(n.url)?`<a class="readmore" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">Read on ${esc(n.src||'the web')} →</a>`:''}${n.img==='poster'?`<img class="poster" src="${PINK_POSTER}" alt="Pickle in Pink poster: free open public session, Breast Cancer Awareness special event, Mon 26 Oct 5–7pm at TSA">`:''}</article>`}
 
 function linkCards(){return `<div class="links">
@@ -661,8 +689,15 @@ const b=document.getElementById('themebtn');if(b){b.title=dark?'Switch to light 
 const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0B2906':'#FFFFFF'}
 function weekStrip(){if(calState!=='ok')return `<p class="note">${CAL_MSG()}</p>`;const ev=allEvents(),now=new Date(new Date().toLocaleString('en-US',{timeZone:'Pacific/Rarotonga'})),nm=now.getHours()*60+now.getMinutes();let h='<div class="wk">';
 for(let i=0;i<7;i++){const d=new Date(today);d.setDate(d.getDate()+i);const L=ev.filter(e=>e.date===iso(d));
-h+=`<div class="wd${i===0?' now':''}${L.some(e=>e.kind==='league')?' lg':''}"><b>${i===0?'Today':DAY[d.getDay()]+' '+d.getDate()}</b>${L.length?L.map(e=>`<span class="ws ${e.kind}${i===0&&evSpan(e)[1]<=nm?' done':''}"><i>${esc(e.time||(e.kind==='league'?'From 1pm':''))}</i>${esc(e.kind==='dropin'?'Drop-in':e.title)}${e.place?' · '+esc(e.place):''}</span>`).join(''):'<em>No sessions</em>'}</div>`}
+h+=`<div class="wd${i===0?' now':''}${L.some(e=>e.kind==='league')?' lg':''}"><b>${i===0?'Today':DAY[d.getDay()]+' '+d.getDate()}</b>${L.length?L.map(e=>{const name=e.kind==='dropin'?'Members Drop-in':e.title,st=wsStart(e),dur=wsSpan(e),bd=venueBadge(e.place);
+  return `<span class="ws ${e.kind}${i===0&&evSpan(e)[1]<=nm?' done':''}" tabindex="0" data-tip="${esc(name+(e.place?' · '+e.place:'')+(dur?'\n'+dur:''))}"><span class="wt">${st?`<i>${esc(st)}</i>`:''}${bd?`<span class="vb" aria-hidden="true">${esc(bd)}</span>`:''}</span>${esc(name)}${e.place?`<span class="vh">, ${esc(e.place)}</span>`:''}${dur&&dur!==st?`<span class="vh">, ${esc(dur)}</span>`:''}</span>`}).join(''):'<em>No sessions</em>'}</div>`}
 return h+'</div>'}
+// Week strip venue badge: the venue's badge, else the first word of the place
+const venueBadge=p=>p?((VENUES[p]&&VENUES[p].badge)||String(p).split(/[\s,]/)[0]).toUpperCase():'';
+// Week strip chips: start time only (5pm, 5:30pm); the full span goes in the hover tooltip
+const clk=m=>{const h=Math.floor(m/60)%24,n=m%60;return (h%12||12)+(n?':'+String(n).padStart(2,'0'):'')+(h<12?'am':'pm')};
+function wsStart(e){const s=hm((e.time||'').split('–')[0]);return s!=null?clk(s):e.kind==='league'?'1pm':''}
+function wsSpan(e){const [a,b]=(e.time||'').split('–'),s=hm(a),f=hm(b);return s!=null&&f!=null?clk(s)+' – '+clk(f):e.time||(e.kind==='league'?'From 1pm':'')}
 function heroCarousel(){if(!HERO_PHOTOS.length)return '';const N=HERO_PHOTOS.length,pad=n=>String(n).padStart(2,'0');
 return `<div class="dcar" role="region" aria-roledescription="carousel" aria-label="Club photos"><div class="dcar-track" tabindex="0">${HERO_PHOTOS.map((p,i)=>`<img src="${p.src}" alt="${esc(p.alt)}" class="${p.fit?'fit':''}"${p.pos?` style="object-position:${p.pos}"`:''}${i?' loading="lazy"':''} aria-roledescription="slide" aria-label="${i+1} of ${N}">`).join('')}</div>
 <div class="dcar-nav"><div class="dcar-dots">${HERO_PHOTOS.map((_,i)=>`<button data-car="${i}" class="${i?'':'on'}" aria-label="Show photo ${i+1}"></button>`).join('')}</div><span class="dcar-n" aria-live="polite">${pad(1)} / ${pad(N)}</span><button class="ar" data-car="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ar" data-car="next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>`}
@@ -693,7 +728,7 @@ function viewHome(){
 const champs=[];HOF.forEach(c=>(c.divs||c.cats||[]).forEach(d=>{const p=d.champ;if(p&&p.img&&HOF_IMG[p.img])champs.push({n:p.team,s:c.title.replace("Trader Jack's Pickleball League",'TJPL').replace('Cook Islands Pickleball Open','CI Open')+(d.div?' · Div '+d.div:d.cat?' · '+d.cat:''),img:HOF_IMG[p.img]})}));
 const fees=FEES.map(f=>`<div><span>${esc(f.name)}</span><b>${f.amt}${f.per?`<small> ${f.per}</small>`:''}</b></div>`).join('');
 return `<section class="dhero" aria-label="Next session and club photos">${nextPanel()}${heroCarousel()}</section>
-<div class="lbl">This week</div>${weekStrip()}<button class="seemore" data-go="cal">Full calendar →</button>${subCard()}
+<div class="lbl">Coming up</div>${weekStrip()}<button class="seemore" data-go="cal">Full calendar →</button>${subCard()}
 <section class="dhi" aria-label="Welcome"><div><div class="k">Pickleball in Rarotonga</div><h2>${DROPINS.length} sessions a week. <em>Come play.</em></h2></div><div><p>Drop-ins, the Trader Jack's league and the Cook Islands Open. Members and visitors welcome, paddles and balls provided.</p><div class="dh-b"><button class="btn" data-go="visit">Visiting? Start here</button><button class="btn ghost" data-go="join">Join the club</button></div></div></section>
 <div class="dgrid"><div class="dcol"><div class="lbl">Club news</div>${NEWS.slice(0,2).map(newsCard).join('')}<button class="seemore" data-go="news">All news →</button></div><div class="dcol"><div class="lbl">Competitions</div>${linkCards()}</div><div class="dcol"><div class="lbl">Membership</div><div class="dfees">${fees}<button class="btn" data-go="join">Become a member</button></div></div></div>
 <div class="lbl">Hall of Fame · Latest champions</div><div class="dhof">${champs.slice(0,4).map(c=>`<div><img src="${c.img}" alt="" loading="lazy"><b>${esc(c.n)}</b><span>${esc(c.s)}</span></div>`).join('')}</div><button class="seemore" data-go="hof">See every winner →</button>
@@ -702,10 +737,21 @@ let filt='all';
 function viewCal(){
   const up=upcoming().filter(e=>filt==='all'||e.kind===filt||(filt==='dropin'&&e.kind==='special'));
   let h=`<h2>What's on</h2>${subCard()}<div class="filters">${[['all','All'],['dropin','Drop-ins'],['league','League'],['tourn','Tournaments']].map(([k,t])=>`<button data-f="${k}" class="${filt===k?'on':''}">${t}</button>`).join('')}</div>`;
-  let last='';
+  // Events are grouped by week (Mon–Sun); every other week gets a shaded panel. A week split by a month heading keeps its shade.
+  // Today's events all go in one outlined "Today" box inside their week.
+  let last='',lastWk=null,n=0,open=false,inDay=false;const t0=iso(today);
+  const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)};
   for(const e of up){const d=parse(e.date);const m=d?MONTHS[d.getMonth()]+' '+d.getFullYear():MONTHS[+e.date.split('-')[1]-1]+' '+e.date.split('-')[0];
-    if(m!==last){h+=`<div class="month">${m}</div>`;last=m}
+    const wk=d?monday(d):'tbc:'+e.date;
+    if(inDay&&e.date!==t0){h+='</section>';inDay=false}
+    if(m!==last||wk!==lastWk){if(open)h+='</div>';
+      if(m!==last){h+=`<div class="month">${m}</div>`;last=m}
+      if(wk!==lastWk){n++;lastWk=wk}
+      h+=`<div class="wkg${d&&n%2===0?' alt':''}">`;open=true}
+    if(!inDay&&e.date===t0){h+=`<section class="tday" aria-label="Today"><div class="tday-h">Today<span>${DAYN[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()].slice(0,3)}</span></div>`;inDay=true}
     h+=evCard(e)}
+  if(inDay)h+='</section>';
+  if(open)h+='</div>';
   if(!up.length)h+=`<p class="note">${calState==='ok'?'Nothing scheduled in this category yet.':CAL_MSG()}</p>`;
   h+=`<p class="note">Times are Rarotonga time. Drop-in sessions are for PCI members. New events are added here as they're confirmed.</p>`;
   return h}
@@ -855,7 +901,7 @@ function render(){
   const isPage=!TABS.some(t=>t[0]===cur);const on=isPage?'home':cur;
   document.getElementById('tabs').innerHTML=TABS.map(([k,t])=>`<button data-tab="${k}" class="${k===on?'on':''}" aria-current="${k===cur?'page':'false'}">${t}</button>`).join('');
   document.getElementById('app').innerHTML=(isPage?`<button class="back" data-go="home">← Home</button>`:'')+findView(cur)()+`<footer class="pres">Pickleball Cook Islands</footer>`;
-  initCarousel();
+  initCarousel();hideTip();
 }
 document.addEventListener('click',e=>{
 const cb=e.target.closest('[data-car]');if(cb){const v=cb.dataset.car;carGo(v==='prev'?carIdx()-1:v==='next'?carIdx()+1:+v);return}
@@ -871,6 +917,14 @@ if(e.target.closest('#themebtn')){mode=mode==='dark'?'light':'dark';try{localSto
   cur=t.dataset.tab||t.dataset.go;try{localStorage.setItem('pci_tab',cur)}catch(_){}
   render();window.scrollTo(0,0);
 });
+// Week strip tooltip: full title and time span on hover or keyboard focus
+const wsTip=(()=>{const t=document.createElement('div');t.id='wstip';t.hidden=true;t.setAttribute('role','tooltip');document.body.appendChild(t);return t})();
+function showTip(el){wsTip.textContent=el.dataset.tip;wsTip.hidden=false;const r=el.getBoundingClientRect(),w=wsTip.offsetWidth,h=wsTip.offsetHeight;
+  wsTip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';wsTip.style.top=(r.top-h-6<8?r.bottom+6:r.top-h-6)+'px'}
+function hideTip(){const t=document.getElementById('wstip');if(t)t.hidden=true}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('.ws[data-tip]');el?showTip(el):hideTip()});
+document.addEventListener('focusin',e=>{const el=e.target.closest('.ws[data-tip]');el?showTip(el):hideTip()});
+document.addEventListener('focusout',hideTip);addEventListener('scroll',hideTip,{passive:true,capture:true});
 document.addEventListener('keydown',e=>{const v=document.getElementById('lb');if(!v||v.hidden)return;if(e.key==='Escape')v.hidden=true;const b=v.querySelector(e.key==='ArrowLeft'?'.lb-p':e.key==='ArrowRight'?'.lb-n':null);if(b)b.click()});
 applyTheme();loadFeed();render();
 </script>
