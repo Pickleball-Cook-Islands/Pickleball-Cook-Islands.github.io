@@ -522,7 +522,6 @@ const FB='https://www.facebook.com/profile.php?id=61572906476405';
 
 // Events come from the club's Google Calendar once CAL_FEED_URL is set to the Apps Script web app URL
 // (see apps-script/README.md). While it is '', the lists below (DROPINS, DROPIN_CHANGES, EVENTS) are used instead.
-// DROPINS also feeds the weekly timetable on the Visitors page, so keep it current either way.
 const CAL_FEED_URL='https://script.google.com/macros/s/AKfycbyZUnUIvZzfO74bNgzacGXwDpkucXIn9DxVYVYzQZkncesPgE4IXhdwp75ZJErEiIE/exec';
 
 // Week ahead email: the sign-up page (email.html, see apps-script/WEEKLY-EMAIL.md). '' hides the sign-up buttons.
@@ -803,19 +802,21 @@ const GEAR_FORM_URL='https://forms.gle/Eq2Bvfb26d1yoV5G7';
 const LISTINGS=[];
 
 const DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-function dropinList(){const by={};DROPINS.forEach(d=>{(by[d.day]=by[d.day]||[]).push(d)});
-  return Object.keys(by).sort().map(k=>`<div><b>${DAYN[k]}</b><span>${by[k].map(x=>esc(x.time)+' · '+esc(x.place)).join('<br>')}</span></div>`).join('')}
+// Visitors page: the next few drop-ins from the calendar (sessions change week to week, so no fixed timetable)
+function dropinList(n){if(calState!=='ok')return `<p class="note">${CAL_MSG()}</p>`;
+  const L=nextSessions(500).filter(x=>x.e.kind==='dropin').slice(0,n);
+  if(!L.length)return '<p class="note">No drop-ins on the calendar right now. Check back soon, or see our Facebook page.</p>';
+  return `<div class="sess">${L.map(x=>`<div><b>${esc(whenLabel(x))}</b><span>${esc(x.e.time||'')}${x.e.place?' · '+esc(x.e.place):''}</span></div>`).join('')}</div>`}
 function viewVisit(){return `<h2>Visitors</h2>
   <section class="vhero"><div class="k">Visiting Rarotonga?</div><h3>Come and play <em>pickleball</em> with us</h3><p>Visitors are welcome at every members drop-in session. No booking and no gear needed.</p></section>
   <div class="price"><div class="amt"><sup>$</sup>${VISITOR_CARD.price}</div><div class="what">Visitor concession card<span>${VISITOR_CARD.sessions} sessions · pay cash at the court</span></div></div>
   <div class="free"><div><b>Free paddles</b><span>Borrow one at any session</span></div><div><b>Free balls</b><span>We've got plenty</span></div></div>
   <div class="lbl">How it works</div>
   <ol class="steps">
-    <li><div class="txt"><b>Pick a drop-in session</b><div class="sess">${dropinList()}</div></div></li>
+    <li><div class="txt"><b>See the next drop-ins</b><p>Session days, times and venues change from week to week, so check the latest before you come.</p>${dropinList(3)}<button class="seemore" data-go="cal" style="margin-top:8px">Full calendar →</button></div></li>
     <li><div class="txt"><b>Turn up with $${VISITOR_CARD.price} cash</b><p>Find a PCI member at the session and we'll sort you out with a concession card on the spot.</p></div></li>
     <li><div class="txt"><b>Grab a paddle and play</b><p>Your card covers ${VISITOR_CARD.sessions} sessions. All levels welcome, from first-timers to seasoned players.</p></div></li>
-  </ol>
-  <button class="vband" data-go="cal"><div class="txt"><b>See the next drop-ins</b><span>Dates and times on the calendar</span></div><div class="go">→</div></button>`}
+  </ol>`}
 
 function viewJoin(){
   const formBtn=JOIN_FORM_URL?`<a class="btn wide" href="${esc(JOIN_FORM_URL)}" target="_blank" rel="noopener">Fill in the membership form</a>`:`<span class="btn wide off">Membership form opening soon</span>`;
