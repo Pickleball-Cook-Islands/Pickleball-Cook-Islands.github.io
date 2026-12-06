@@ -2,7 +2,7 @@
  * Pickleball Cook Islands: "week ahead" email.
  *
  * Visitors sign up on the website (email.html), confirm by email, then get an email
- * every Sunday morning listing the week's sessions and events. The events come
+ * every Sunday listing the week's sessions and events. The events come
  * from the same calendar feed the website uses (events-feed.gs), so the email
  * always matches the site.
  *
@@ -109,7 +109,7 @@ function signup_(rawEmail, rawName) {
     body: 'Kia orana,\n\nConfirm your subscription to the Pickleball Cook Islands week ahead email:\n' + link +
       "\n\nIf you didn't sign up, ignore this email and you won't hear from us.",
     htmlBody: shell_({ title: 'Confirm your subscription', preheader: 'One tap to start getting the PCI week ahead email.',
-      inner: `<p style="margin:0 0 12px">Kia orana,</p><p style="margin:0 0 20px">Tap the button to start getting the ${CLUB} week ahead email every Sunday morning: the week's drop-ins, league days and events.</p>` +
+      inner: `<p style="margin:0 0 12px">Kia orana,</p><p style="margin:0 0 20px">Tap the button to start getting the ${CLUB} week ahead email every Sunday: the week's drop-ins, league days and events.</p>` +
         `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:10px;background:${P.acc}"><a href="${link}" style="display:inline-block;padding:13px 26px;${H}font-size:18px;letter-spacing:.06em;color:${P.ink};text-decoration:none">Confirm subscription</a></td></tr></table>` +
         `<p style="margin:20px 0 0;color:${P.mute};font-size:14px">If you didn't sign up, ignore this email and you won't hear from us.</p>` })
   });

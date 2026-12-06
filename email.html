@@ -54,7 +54,7 @@ a.btn.alt{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var
 <main>
   <img src="assets/img/logo.png" width="260" height="104" alt="Pickleball Cook Islands">
   <h1 id="h">Week ahead email</h1>
-  <p id="m">Every Sunday morning: the week's drop-ins, league days and events. Plus a heads-up if this week's sessions change.</p>
+  <p id="m">Every Sunday: the week's drop-ins, league days and events. Plus a heads-up if sessions change.</p>
   <form id="f" hidden novalidate>
     <label>Email address<input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
     <label>First name (optional)<input id="name" name="name" type="text" autocomplete="given-name" maxlength="60"></label>
@@ -74,7 +74,7 @@ var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbygABt_F5pdJfIzsPvf0z
   var h = document.getElementById('h'), m = document.getElementById('m'),
       b = document.getElementById('b'), home = document.getElementById('home');
   var TEXT = {
-    confirm: ['Confirm subscription', 'Start getting the PCI week ahead email every Sunday morning?', 'Yes, subscribe me'],
+    confirm: ['Confirm subscription', 'Start getting the PCI week ahead email every Sunday?', 'Yes, subscribe me'],
     unsub: ['Unsubscribe', 'Stop getting the PCI week ahead email?', 'Unsubscribe']
   };
   if (!a) return signupForm();

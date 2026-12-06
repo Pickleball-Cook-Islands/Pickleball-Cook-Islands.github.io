@@ -212,6 +212,7 @@ a.tag.maplink:hover,a.tag.maplink:focus-visible{box-shadow:inset 0 0 0 2px var(-
 .copy{font:inherit;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:8px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer;margin-left:8px}
 .btn.wide{display:block;text-align:center}
 .subband{display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px 18px;border-radius:16px;background:var(--acc);color:var(--ink);text-decoration:none;box-shadow:0 6px 24px rgba(57,255,20,.28);transition:transform .15s}
+html[data-mode=light] .subband{background:#163D11}
 .subband:hover{transform:translateY(-2px)}
 .subband .ic{flex:0 0 48px;height:48px;border-radius:12px;background:var(--ink);color:var(--acc);display:grid;place-items:center}
 .subband .ic svg{width:28px;height:28px}
@@ -415,7 +416,7 @@ html[data-mode=light] .ev.league .crab,html[data-mode=light] .news.tj .crab,html
 html[data-mode=light] .venue .uses span.tj{border-color:#C9B100;background:#F2DA1A}
 html[data-mode=light] .shelf{box-shadow:inset 0 -6px 0 var(--line)}
 html[data-mode=light] .hof-hero svg *{fill:#C9A227;stroke:#C9A227}
-.dhero{display:grid;grid-template-columns:minmax(0,1fr);border-radius:20px;overflow:hidden;background:#061D01;color:#fff}
+.dhero{display:grid;grid-template-columns:minmax(0,1fr);border-radius:20px;overflow:hidden;background:#163D11;color:#fff}
 .dh-t{padding:20px 22px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .dh-t .k{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#39FF14}
 .dh-t h2{font-size:clamp(44px,11vw,76px);line-height:.88;margin:0;color:#fff}
@@ -424,7 +425,7 @@ html[data-mode=light] .hof-hero svg *{fill:#C9A227;stroke:#C9A227}
 .dh-b{display:flex;gap:10px;flex-wrap:wrap}
 .dh-b .btn{border:0;cursor:pointer;background:#39FF14;color:#061D01}
 .dh-b .btn.ghost{background:none;border:2px solid #fff;color:#fff;padding:8px 16px}
-.dnext .k{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#9CB893}
+.dnext .k{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#B9CFAE}
 .dnext .when{background:#39FF14;color:#061D01;border-radius:999px;padding:3px 11px;letter-spacing:.08em;font-weight:800}
 .dnext .when.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}
 @media (prefers-reduced-motion:no-preference){.dnext .when.live::before{animation:livepulse 1.4s ease-in-out infinite}@keyframes livepulse{50%{opacity:.25}}}
@@ -434,7 +435,7 @@ html[data-mode=light] .hof-hero svg *{fill:#C9A227;stroke:#C9A227}
 .dnext .what{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;text-transform:uppercase;color:#39FF14}
 .dnext .where{color:#D5E3CF;font-size:17px}
 .dnext .divs{color:#D5E3CF;font-size:15px}
-.dnext .then{border-top:1px solid #244A1B;padding-top:12px;margin-top:4px;font-size:15px;color:#9CB893}
+.dnext .then{border-top:1px solid #2F5A27;padding-top:12px;margin-top:4px;font-size:15px;color:#B9CFAE}
 .dnext .then b{color:#fff;font-weight:600}
 .dnext.league .what{color:#F2DA1A}.dnext.league .when{background:#F2DA1A;color:#061D01}
 .dnext.special .what{color:#FF5AD9}.dnext.special .when{background:#FA00BE;color:#fff}
@@ -467,7 +468,8 @@ html[data-mode=light] .hof-hero svg *{fill:#C9A227;stroke:#C9A227}
 .wk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none}
 .wd{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:120px}
 .wd>b{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.wd.now{background:#061D01;border-color:#061D01;color:#fff}.wd.now>b{color:#39FF14}
+.wd.now{background:#163D11;border-color:#163D11;color:#fff}
+.wd.now em{color:#B9CFAE}.wd.now>b{color:#39FF14}
 .wd.lg{border:2px solid #F2DA1A;padding:11px}
 .ws{position:relative;display:block;background:var(--bg);border-radius:8px;padding:8px;font-size:14px;line-height:1.25;cursor:default}
 .ws .wt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-bottom:3px}
@@ -483,13 +485,14 @@ html[data-mode=light] .hof-hero svg *{fill:#C9A227;stroke:#C9A227}
 .wd em{font-style:normal;font-size:14px;color:var(--mute)}
 html[data-mode=dark] .dhero,html[data-mode=dark] .dfees{background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
 html[data-mode=dark] .wd.now{background:var(--bg3);border-color:var(--acc)}
+html[data-mode=dark] .wd.now em{color:var(--mute)}
 .dgrid{display:grid;gap:14px}
 .dcol{display:flex;flex-direction:column;gap:12px;min-width:0}
-.dfees{background:#061D01;color:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.dfees div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #244A1B;padding-bottom:8px}
-.dfees span{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#9CB893}
+.dfees{background:#163D11;color:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.dfees div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #2F5A27;padding-bottom:8px}
+.dfees span{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#B9CFAE}
 .dfees b{font-family:var(--display);font-weight:800;font-size:28px;color:#39FF14;white-space:nowrap}
-.dfees small{font-size:14px;color:#9CB893}
+.dfees small{font-size:14px;color:#B9CFAE}
 .dfees .btn{text-align:center;background:#39FF14;color:#061D01;border:0;cursor:pointer}
 .dhof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dhof div{border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
@@ -723,12 +726,12 @@ function whenLabel(x){const d=parse(x.e.date),days=Math.round((d-today)/864e5);r
 function nextPanel(){const L=nextSessions(2);
 if(!L.length)return `<div class="dh-t dnext"><div class="k">Next session</div><h2>${calState==='loading'?'Loading…':'Nothing scheduled'}</h2><p class="where">${calState==='ok'?'Check the calendar or our Facebook page for the next session.':CAL_MSG()}</p><div class="dh-b"><button class="btn" data-go="cal">See what's on</button></div></div>`;
 const x=L[0],e=x.e,v=VENUES[e.place],lg=e.kind==='league';
-const time=e.time?e.time.split('–').map(t=>t.trim()):[lg?'From 1pm':'All day'];
+const time=e.time?e.time.split('–')[0].trim():lg?'From 1pm':'All day'; // start time only
 const what=e.kind==='dropin'?'Members drop-in':e.title;
 const where=v?`${v.name}${v.short&&v.short!==v.name?` (${v.short})`:''} · ${v.area.replace(', Rarotonga','')}`:(e.place||'');
 const acts=[v?`<a class="btn" href="${dirUrl(v)}" target="_blank" rel="noopener">Directions</a>`:'',lg?`<a class="btn ghost" href="${leagueUrl(e.league)}">Fixtures &amp; ladders</a>`:`<button class="btn ghost" data-go="cal">All sessions</button>`].join('');
 const n2=L[1]?`<div class="then">Then <b>${esc(whenLabel(L[1]))} · ${esc(L[1].e.time?L[1].e.time.split('–')[0].trim():'From 1pm')} · ${esc(L[1].e.kind==='dropin'?'Drop-in':L[1].e.title)}${L[1].e.place?' · '+esc(L[1].e.place):''}</b></div>`:'';
-return `<div class="dh-t dnext ${e.kind}"><div class="k">Next session<span class="when${x.live?' live':''}">${esc(whenLabel(x))}</span>${e.moved?'<span class="mv">Venue change</span>':''}</div><h2>${time.map((t,i)=>`<span class="nw">${esc(t)}${i<time.length-1?' –':''}</span>`).join(' ')}</h2><div class="what">${esc(what)}</div><div class="where">${esc(where)}</div>${e.divs?`<div class="divs">${e.divs.map(d=>esc(d[1])).join(' · ')}</div>`:''}<div class="dh-b">${acts}</div>${n2}</div>`}
+return `<div class="dh-t dnext ${e.kind}"><div class="k">Next session<span class="when${x.live?' live':''}">${esc(whenLabel(x))}</span>${e.moved?'<span class="mv">Venue change</span>':''}</div><h2><span class="nw">${esc(time)}</span></h2><div class="what">${esc(what)}</div><div class="where">${esc(where)}</div>${e.divs?`<div class="divs">${e.divs.map(d=>esc(d[1])).join(' · ')}</div>`:''}<div class="dh-b">${acts}</div>${n2}</div>`}
 function viewHome(){
 const champs=[];HOF.forEach(c=>(c.divs||c.cats||[]).forEach(d=>{const p=d.champ;if(p&&p.img&&HOF_IMG[p.img])champs.push({n:p.team,s:c.title.replace("Trader Jack's Pickleball League",'TJPL').replace('Cook Islands Pickleball Open','CI Open')+(d.div?' · Div '+d.div:d.cat?' · '+d.cat:''),img:HOF_IMG[p.img]})}));
 const fees=FEES.map(f=>`<div><span>${esc(f.name)}</span><b>${f.amt}${f.per?`<small> ${f.per}</small>`:''}</b></div>`).join('');
@@ -760,7 +763,7 @@ function viewCal(){
   if(!up.length)h+=`<p class="note">${calState==='ok'?'Nothing scheduled in this category yet.':CAL_MSG()}</p>`;
   h+=`<p class="note">Times are Rarotonga time. Drop-in sessions are for PCI members. New events are added here as they're confirmed.</p>`;
   return h}
-function subCard(){return SUBSCRIBE_URL?`<a class="subband" href="${esc(SUBSCRIBE_URL)}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><span class="txt"><b>Get the week ahead by email</b><span>Every Sunday morning: the week's drop-ins, league days and events. Free, unsubscribe any time.</span></span><span class="cta">Sign up</span></a>`:''}
+function subCard(){return SUBSCRIBE_URL?`<a class="subband" href="${esc(SUBSCRIBE_URL)}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><span class="txt"><b>Get the week ahead by email</b><span>Every Sunday: the week's drop-ins, league days and events. Free, unsubscribe any time.</span></span><span class="cta">Sign up</span></a>`:''}
 
 function viewNews(){return `<h2>Club news</h2>${NEWS.map(newsCard).join('')}<a class="lk fb" href="${FB}" target="_blank" rel="noopener"><div class="ic">f</div><div class="txt"><b>More on Facebook</b><span>Pickleball Cook Islands</span></div><div class="go">→</div></a>`}
 
