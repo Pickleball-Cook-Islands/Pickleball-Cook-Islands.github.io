@@ -143,6 +143,10 @@ a.tag.maplink:hover,a.tag.maplink:focus-visible{box-shadow:inset 0 0 0 2px var(-
 .lk.open{background:var(--cio-bg);border-color:var(--cio-pink)} .lk.open .ic{background:none;overflow:hidden} .lk.open .ic img{width:44px;height:auto}
 .lk.open b{color:#fff} .lk.open span{color:var(--cio-cyan)} .lk.open.soon .go{color:var(--cio-pink)}
 .lk.fb .ic{background:#1877F2;color:#fff}
+.lk.mail .ic{background:var(--acc);color:var(--ink)}
+.lk.mail span{overflow-wrap:anywhere}
+.cbox{display:flex;flex-direction:column;gap:10px}
+.inl{background:none;border:0;padding:0;font:inherit;color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lk.soon{border-style:dashed} .lk.soon .go{color:var(--mute);font-size:14px;letter-spacing:.1em}
 
 /* tiles */
@@ -185,6 +189,7 @@ a.tag.maplink:hover,a.tag.maplink:focus-visible{box-shadow:inset 0 0 0 2px var(-
 .steps b{display:block;font-family:var(--display);font-weight:800;font-size:21px;line-height:1.1;text-transform:uppercase}
 .steps p{margin:2px 0 0;color:var(--mute);font-size:15px}
 .steps .txt{min-width:0;flex:1}
+.steps p a{color:var(--fg);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
 .free{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .free div{border:2px dashed var(--acc);border-radius:12px;padding:14px 12px;text-align:center}
 .free b{display:block;font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;color:var(--acc);line-height:1}
@@ -604,6 +609,8 @@ const FEES=[
   {name:'10-day visitor',amt:40,per:'',note:'Membership for 10 days, great for a holiday',wide:1}
 ];
 const JOIN_FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSc--ga6qD-FWRCZrpJ6H0DoBfKnigHOiAT20O1CAtAerZUrYA/viewform';
+// Club email: shown on the Join page for membership questions.
+const CLUB_EMAIL='pickleballcookislands@gmail.com';
 const BANK={bank:'Bank of the Cook Islands (BCI)',name:'Pickleball Cook Islands Inc',acct:'92700S15'};
 // Homepage photo carousel (new look). Photos live in assets/img/photos/hero/ (spare ones in hero/spare/).
 // pos = which part of the photo to keep when it is cropped; fit:1 shows the whole photo (good for wide group shots).
@@ -841,11 +848,18 @@ function viewJoin(){
     <li><div class="txt"><b>Fill in the form</b><p>Your details, plus everyone in the household for a family membership.</p></div></li>
     <li><div class="txt"><b>Pay by bank transfer</b><p>Use your surname as the reference so we can match your payment.</p></div></li>
     <li><div class="txt"><b>Confirm your payment</b><p>Tell us the date and amount on the form. We'll confirm your membership.</p></div></li>
+    <li><div class="txt"><b>Questions? Email us</b><p>Anything about joining or your membership: <a href="mailto:${esc(CLUB_EMAIL)}?subject=${encodeURIComponent('PCI membership')}">${esc(CLUB_EMAIL)}</a></p></div></li>
   </ol>
   ${formBtn}
   <div class="lbl">Bank details</div>
   <div class="bank"><div class="row"><span>Bank</span><b>${esc(BANK.bank)}</b></div><div class="row"><span>Account name</span><b>${esc(BANK.name)}</b></div><div class="row"><span>Account number</span><div>${acct}</div></div><div class="row"><span>Reference</span><b>Your surname + "MEMBER"</b></div></div>
 `}
+
+function viewContact(){return `<h2>Contact us</h2>
+  <p class="note">Questions about joining, visiting, the league or anything else? Email us or message us on Facebook. We're a volunteer-run club, so replies can take a day or two.</p>
+  <div class="cbox"><a class="lk mail" href="mailto:${esc(CLUB_EMAIL)}"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></div><div class="txt"><b>Email us</b><span>${esc(CLUB_EMAIL)}</span></div><div class="go">→</div></a>
+  <a class="lk fb" href="${FB}" target="_blank" rel="noopener"><div class="ic">f</div><div class="txt"><b>Message us on Facebook</b><span>Pickleball Cook Islands</span></div><div class="go">→</div></a></div>
+  <p class="note">Visiting Rarotonga? The <button class="inl" data-go="visit">Visitors page</button> and <button class="inl" data-go="faq">FAQ</button> answer most questions.</p>`}
 
 function venueCard(v){return `<div class="venue"><div class="k"><span class="pin"></span>${esc(v.area)}</div><h3>${esc(v.name)}<small>${esc(v.short)}</small></h3><p>${esc(v.about)}</p><div class="uses">${v.uses.map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('')}</div><div class="acts"><a href="${mapUrl(v)}" target="_blank" rel="noopener">Open in Maps</a><a class="alt" href="${dirUrl(v)}" target="_blank" rel="noopener">Directions</a></div></div>`}
 function viewVenues(){return `<h2>Venues</h2>`+Object.values(VENUES).map(venueCard).join('')+`<p class="note">The two venues are about 850 m apart in Nikao, a few minutes' drive. Tap a venue name on any calendar event to open it in Maps.</p>`}
@@ -857,6 +871,7 @@ const QA=()=>[
   ['Where are the venues?','Avatea Hall is at Apii Nikao School on Tapatea Rd. The Telecom Sports Arena (TSA) is the indoor stadium nearby in Nikao. Tap Venues on the Home page for maps and directions.'],
   ['How much is a membership?','Adult $100 a year, Junior (under 16) $50, Senior (60+) $50, and Family $250 for a household of two adults and two children under 16. Visitors can also take a 10-day membership for $40. See the Join tab.'],
   ['What is the Trader Jack’s Pickleball League?',`Our doubles league for teams of three, open to any gender, age and ability. Fixtures, scores and ladders are on the <a href="${leagueUrl()}">league page</a>.`],
+  ['How do I contact the club?',`Email <a href="mailto:${esc(CLUB_EMAIL)}">${esc(CLUB_EMAIL)}</a> or message <a href="${FB}" target="_blank" rel="noopener">Pickleball Cook Islands on Facebook</a>.`],
   ['How do I keep up with what’s on?',`Check the Events and News tabs on this website, and follow <a href="${FB}" target="_blank" rel="noopener">Pickleball Cook Islands on Facebook</a>.`]
 ];
 function viewQs(){return `<div class="qas">${QA().map(([q,a],i)=>`<details class="qa" id="qa${i}"><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`}
@@ -921,9 +936,9 @@ function viewHof(){return `<div class="hof-hero">${TROPHY}<h2>Hall of Fame</h2><
 
 
 const TABS=[['home','Home',viewHome],['cal','Events',viewCal],['join','Join',viewJoin],['news','News',viewNews],['faq','FAQ',viewFaq]];
-const PAGES=[['hof',viewHof],['gear',viewGear],['photos',viewPhotos],['visit',viewVisit],['venues',viewVenues]];
+const PAGES=[['hof',viewHof],['gear',viewGear],['photos',viewPhotos],['visit',viewVisit],['venues',viewVenues],['contact',viewContact]];
 const HOME_BIG=[['cal','\u{1F4C5}','Events'],['join','\u{1F39F}\u{FE0F}','Memberships'],['news','\u{1F4F0}','News'],['visit','\u{1F334}','Visitors']];
-const HOME_LIST=[['hof','\u{1F3C6}','Hall of Fame'],['photos','\u{1F4F8}','Photos'],['gear','\u{1F3D3}','Gear Swap'],['venues','\u{1F4CD}','Venues'],['faq','\u{2753}','FAQ']];
+const HOME_LIST=[['hof','\u{1F3C6}','Hall of Fame'],['photos','\u{1F4F8}','Photos'],['gear','\u{1F3D3}','Gear Swap'],['venues','\u{1F4CD}','Venues'],['faq','\u{2753}','FAQ'],['contact','\u{2709}\u{FE0F}','Contact']];
 const findView=k=>(TABS.find(t=>t[0]===k)||[,,(PAGES.find(p=>p[0]===k)||[])[1]])[2];
 let cur='home';
 try{const h=location.hash.slice(1);if(findView(h))cur=h;else{const s=localStorage.getItem('pci_tab');if(s&&findView(s))cur=s}}catch(e){}
