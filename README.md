@@ -62,9 +62,21 @@ Keep the commas and quote marks exactly as they are. If the page shows "Could no
 3. Replace the files in its `images/` folder.
 4. Add one line to `LEAGUES` in the content block of `index.html`, with the folder name as `id`. To link an event card to a specific league, add `league:'<id>'` to that event.
 
+## Visitor stats
+
+Visitor numbers are at https://pci.goatcounter.com (sign in with the club gmail). GoatCounter is free for
+non-profits, uses no cookies and doesn't track people across sites, so the site needs no cookie banner.
+
+- The home page and league pages are counted. Each section of the home page counts as its own page, e.g. `/#gear`
+  for Gear Swap and `/#cal` for Events, so you can see which sections people use.
+- `email.html` and `gear.html` are not counted: their links hold private tokens.
+- Visits from your own browser: open https://pickleballcookislands.com/#toggle-goatcounter once to stop counting
+  them (open it again to start). Visits from `localhost` are never counted.
+- Ad blockers stop some visits from being counted, so treat the numbers as a lower bound.
+
 ## Security
 
-- **Content security policy.** Each page has a `Content-Security-Policy` meta tag near the top. It only lets the page load scripts and images from this site, fonts from Google Fonts, data from the Apps Script feeds and email scripts, and (on `index.html`) Gear Swap photos from Google Drive. If you add something from another site (an embedded map or video, an image hosted elsewhere, a new script URL), add that site to the policy on that page, or the browser will block it. Check the browser console for "Content Security Policy" errors.
+- **Content security policy.** Each page has a `Content-Security-Policy` meta tag near the top. It only lets the page load scripts and images from this site, fonts from Google Fonts, data from the Apps Script feeds and email scripts, (on `index.html`) Gear Swap photos from Google Drive, and the GoatCounter visitor stats script. If you add something from another site (an embedded map or video, an image hosted elsewhere, a new script URL), add that site to the policy on that page, or the browser will block it. Check the browser console for "Content Security Policy" errors.
 - **Links and images in content** must be web links (`https://`) or, on the main page, files in this repository. In a `league.json`, only web links work. Anything else (for example `javascript:` links) is dropped.
 - **Apps Script web apps** run as the club account. Never add an HtmlService page to the week ahead email project or the PCI Forms (Gear Swap) project (see [apps-script/pci-week-ahead-emails](apps-script/pci-week-ahead-emails/README.md) and [apps-script/pci-forms](apps-script/pci-forms/README.md)).
 - `main` is the live site: anything merged there is public within minutes.
