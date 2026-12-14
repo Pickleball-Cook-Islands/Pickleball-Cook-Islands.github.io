@@ -25,7 +25,7 @@ const ADMIN_EMAIL = '';
 
 const CLUB = 'Pickleball Cook Islands';
 const TZ = 'Pacific/Rarotonga';
-const SEND_HOUR = 7;        // Sunday, Rarotonga time (Google runs it within the hour)
+const SEND_HOUR = 15;       // Sunday 3pm, Rarotonga time (Google runs it within the hour)
 const COMING_UP_DAYS = 28;  // "Coming up" lists league days and events this far after the week
 const QUOTA_RESERVE = 3;    // emails kept back for the admin warning and new sign-ups
 const WARN_AT = 80;         // warn the admin once this many people are subscribed
@@ -191,7 +191,7 @@ function act_(a, t) {
       if (data[i][C.Status] === 'unsubscribed') return "You're unsubscribed. Sign up again on the website to resubscribe.";
       sh.getRange(r, C.Status + 1).setValue('confirmed');
       if (!data[i][C.Confirmed]) sh.getRange(r, C.Confirmed + 1).setValue(new Date());
-      return "You're subscribed. Your first email arrives on Sunday morning.";
+      return "You're subscribed. Your first email arrives on Sunday afternoon.";
     }
     sh.getRange(r, C.Status + 1).setValue('unsubscribed');
     sh.getRange(r, C.Unsubscribed + 1).setValue(new Date());
@@ -202,7 +202,7 @@ function act_(a, t) {
 /* ---------- The Sunday email ---------- */
 
 /**
- * Time trigger (Sunday morning). Safe to run again by hand: anyone already sent
+ * Time trigger (Sunday afternoon). Safe to run again by hand: anyone already sent
  * this week's email is skipped.
  */
 function sendWeekly() {

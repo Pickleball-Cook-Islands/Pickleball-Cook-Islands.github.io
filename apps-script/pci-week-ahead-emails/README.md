@@ -1,6 +1,6 @@
 # Week ahead email
 
-Visitors sign up on the website and confirm by email. Every Sunday at about 7am Rarotonga time, they get an email
+Visitors sign up on the website and confirm by email. Every Sunday at about 3pm Rarotonga time, they get an email
 listing the coming week's sessions and events (Monday to Saturday), plus league days and events coming up in the next 4 weeks.
 The events come from the same calendar feed as the website ([events-feed.gs](../pci-events-feed/events-feed.gs)), so the email always
 matches the site. The email is sent from the Gmail account that owns the script.
@@ -106,7 +106,7 @@ an upcoming event is **added**, **cancelled** (deleted from the calendar), or **
 - **Not emailed:** changes to later weeks (the next Sunday email covers them), events that have already finished,
   title or description edits (even on a repeating session edited with "This and following events"), events with `#quiet` in the description (handy for test events), and private events
   (no type tag, so not on the site either). Adding a type tag counts as adding the event; removing it counts as cancelling it.
-- **Sundays:** nothing is sent until that morning's week ahead email has gone out, since it already lists the week as it stands.
+- **Sundays:** nothing is sent until that afternoon's week ahead email has gone out, since it already lists the week as it stands.
 - **Gmail's daily limit:** each change email goes to every subscriber, so several in one day use the limit up quickly.
   If it runs out, the rest are skipped and `ADMIN_EMAIL` gets a warning.
 
