@@ -593,7 +593,7 @@ const ALBUMS=[
 // Venues (Google Maps)
 const VENUES={
   'TSA':{name:'Telecom Sports Arena',short:'TSA',badge:'TSA',area:'Nikao, Rarotonga',lat:-21.2072437,lng:-159.8087087,pid:'ChIJKRHOrrPRV3ER2Ri3OG7PyGM',about:'The indoor stadium in Nikao. We hold many of our members drop-ins here, plus special events like Pickle in Pink.',uses:[['dp','Members drop-ins'],['tj',"Trader Jack's Pickleball League"],['pk','Special events']]},
-  'Avatea Hall':{name:'Avatea Hall',short:'Apii Nikao School',badge:'Avatea',area:'Tapatea Rd, Nikao, Rarotonga',lat:-21.2052822,lng:-159.8166034,pid:'ChIJVbMp80vQV3ERyKCId7zagzA',about:'The hall at Apii Nikao School. Home of our Saturday league games, and some of our members drop-ins.',uses:[['dp','Members drop-ins'],['tj',"Trader Jack's Pickleball League"]]}
+  'Avatea Hall':{name:'Avatea Hall',short:'Apii Nikao School',match:['Apii Nikao'],badge:'Avatea',area:'Tapatea Rd, Nikao, Rarotonga',lat:-21.2052822,lng:-159.8166034,pid:'ChIJVbMp80vQV3ERyKCId7zagzA',about:'The hall at Apii Nikao School. Home of our Saturday league games, and some of our members drop-ins.',uses:[['dp','Members drop-ins'],['tj',"Trader Jack's Pickleball League"]]}
 };
 const mapUrl=v=>`https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}&query_place_id=${v.pid}`;
 const dirUrl=v=>`https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lng}&destination_place_id=${v.pid}`;
@@ -644,7 +644,7 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 let CAL=null,calState='ok';
 const FEED=(()=>{try{const q=new URLSearchParams(location.search).get('events');if(q&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return q}catch(_){}return CAL_FEED_URL})();
 function placeKey(p){if(!p)return p;const s=p.toLowerCase();
-  for(const [k,v] of Object.entries(VENUES))if([k,v.name,v.short].some(n=>n&&s.includes(n.toLowerCase())))return k;
+  for(const [k,v] of Object.entries(VENUES))if([k,v.name,v.short,...(v.match||[])].some(n=>n&&s.includes(n.toLowerCase())))return k;
   return p.split(',')[0].trim()}
 function feedEvents(list){const lastDropin=new Date(today);lastDropin.setDate(lastDropin.getDate()+DROPIN_WEEKS*7);
   return (list||[]).filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}(-\d{2})?$/.test(e.date)&&e.title&&Object.prototype.hasOwnProperty.call(KIND,e.kind)).map(e=>({...e,title:e.kind==='dropin'?DROPIN_TITLE:e.title,place:placeKey(e.place)}))
@@ -668,7 +668,9 @@ function allEvents(){if(FEED){const key=e=>e.date.length===7?e.date+'-99':e.date
   const key=e=>e.date.length===7?e.date+'-99':e.date;
   const tm=e=>{const t=(e.time||'1:00pm').split('–')[0];const h=parseInt(t)%12;return /pm/.test(t)?h+12:h};
   return out.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:tm(a)-tm(b))}
-function upcoming(){return allEvents().filter(e=>{const d=parse(e.date);return !d||d>=today})}
+// Events still to come: today's events drop off once they've finished.
+function upcoming(){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Pacific/Rarotonga'})),nm=now.getHours()*60+now.getMinutes(),t0=iso(today);
+  return allEvents().filter(e=>{const d=parse(e.date);return !d||d>today||(e.date===t0&&evSpan(e)[1]>nm)})}
 function dateBlock(e){const d=parse(e.date);
   if(!d){const [y,m]=e.date.split('-');return `<div class="dt"><i>${MON[m-1]}</i><b>${y.slice(2)}</b><i>TBC</i></div>`}
   return `<div class="dt"><i>${DAY[d.getDay()]}</i><b>${d.getDate()}</b><i>${MON[d.getMonth()]}</i></div>`}

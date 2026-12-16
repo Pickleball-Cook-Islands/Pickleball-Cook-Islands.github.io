@@ -422,7 +422,10 @@ const DIV = { 1: '#F4FF00', 2: '#FF7A00', 3: '#FF2B2B' };
 const H = "font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:800;text-transform:uppercase;";
 const BODY = "'Barlow',Arial,Helvetica,sans-serif";
 const FB_URL = 'https://www.facebook.com/profile.php?id=61572906476405';
-const place_ = p => String(p).split(',')[0].trim();
+// Calendar locations shown by the venue's short name, as on the website (VENUES in index.html).
+// Admins pick the place from Google's suggestions, so match words in the full address.
+const VENUE_NAMES = [[/telecom sports arena|\btsa\b/i, 'TSA'], [/avatea|apii nikao/i, 'Avatea Hall']];
+const place_ = p => (VENUE_NAMES.find(v => v[0].test(p)) || [])[1] || String(p).split(',')[0].trim();
 const fmt_ = (d, pattern) => Utilities.formatDate(d, TZ, pattern);
 const dateOf_ = iso => new Date(iso + 'T12:00:00-10:00');
 const addDays_ = (iso, n) => fmt_(new Date(dateOf_(iso).getTime() + n * 864e5), 'yyyy-MM-dd');
